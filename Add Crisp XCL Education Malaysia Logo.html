@@ -1,0 +1,1410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>MYLeader Coaching Portal — REAL Schools Shah Alam</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Nunito:wght@400;600;800;900&display=swap" rel="stylesheet">
+<!-- SheetJS for importing Excel rosters & exporting compiled CSV/XLSX reports -->
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--tx:#1d2433;--mu:#667085;--bd:#dfe3ec;--pr:#3b4cca;--prt:#fff;--ok:#1f8a4c;--no:#c0392b;--ac:#eef0ff;--el:#2563eb;--eld:#1646a8;--b0:#eef3ff;--b1:#dbeafe;--b2:#e0e7ff;--b3:#f0f9ff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12141c;--card:#1b1e29;--tx:#e8eaf2;--mu:#98a0b3;--bd:#2c3142;--pr:#8c98ff;--prt:#10131f;--ok:#4cc27f;--no:#ff7b6b;--ac:#242a47}}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;color:var(--tx);font:15px/1.45 Nunito,Arial,Helvetica,sans-serif;min-height:100vh;display:flex;flex-direction:column;background:radial-gradient(circle at 12% 8%,var(--b1) 0,transparent 42%),radial-gradient(circle at 88% 14%,var(--b2) 0,transparent 40%),radial-gradient(circle at 50% 100%,var(--b3) 0,transparent 55%),var(--b0);background-attachment:fixed}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(circle,rgba(255,255,255,.55) 2px,transparent 2.6px) 0 0/22px 22px;opacity:.5;-webkit-mask-image:linear-gradient(#000,transparent 75%);mask-image:linear-gradient(#000,transparent 75%)}
+header{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:12px 18px;background:transparent;position:relative}
+main{max-width:1120px;margin:0 auto;padding:16px;width:100%;position:relative}
+h1,h2,h3,.hd{font-family:Fraunces,Georgia,"Times New Roman",serif;font-weight:900}
+h1{font-size:20px;margin:0;background:linear-gradient(90deg,#ff5a5f,#ff9f1c,#14b8a6,#7c5cff);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+h2{font-size:18px;margin:0 0 10px;color:color-mix(in srgb,var(--el) 82%,var(--tx))}
+h3{font-size:16px;margin:18px 0 8px;color:color-mix(in srgb,var(--el) 82%,var(--tx));border-bottom:3px dotted color-mix(in srgb,var(--el) 45%,transparent);padding-bottom:4px}
+.mu{color:var(--mu);font-size:13px}
+.logos{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.logos span{background:#fff;border-radius:14px;padding:6px 12px;box-shadow:0 4px 14px rgba(0,0,0,.12);display:flex;align-items:center}
+.logos img{height:38px;width:auto;display:block}
+.tb,button,select,input,textarea{font:inherit;color:var(--tx)}
+.tb{padding:8px 14px;border:2px solid color-mix(in srgb,var(--el) 55%,transparent);background:var(--card);border-radius:14px;cursor:pointer;font-weight:800;transition:.15s}
+.tb.on{background:var(--eld);color:#fff;border-color:var(--eld)}
+.card{background:color-mix(in srgb,var(--el) 10%,var(--card));border:2px solid color-mix(in srgb,var(--el) 45%,transparent);border-radius:20px;padding:18px;margin-bottom:14px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 6px 20px rgba(30,30,80,.08)}
+input,select,textarea{background:color-mix(in srgb,var(--el) 5%,var(--card));border:2px solid color-mix(in srgb,var(--el) 40%,transparent);border-radius:12px;padding:8px 10px;width:100%}
+input:focus,select:focus,textarea:focus{outline:3px solid color-mix(in srgb,var(--el) 35%,transparent)}
+textarea{min-height:76px;resize:vertical}
+label{display:block;font-size:12px;color:color-mix(in srgb,var(--el) 78%,var(--mu));margin:10px 0 3px;font-weight:800}
+.btn{padding:8px 16px;border-radius:12px;border:2px solid var(--eld);background:var(--eld);color:#fff;cursor:pointer;font-weight:800;box-shadow:0 3px 0 color-mix(in srgb,var(--eld) 60%,#000);transition:.15s}
+.btn:hover:not(:disabled){transform:translateY(-1px)}
+.btn:active:not(:disabled){transform:translateY(1px);box-shadow:0 1px 0 color-mix(in srgb,var(--eld) 60%,#000)}
+.btn.g{background:transparent;color:var(--eld);box-shadow:none}
+.btn.sm{padding:5px 11px;font-size:13px;border-radius:10px}
+.btn.warn{background:#e11d48;border-color:#be123c;box-shadow:0 3px 0 #881337}
+.btn.ok{background:#16a34a;border-color:#15803d;box-shadow:0 3px 0 #14532d}
+.btn:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.coach{text-align:left;padding:12px 14px;border:2px solid var(--bd);background:var(--card);border-radius:14px;cursor:pointer;font-weight:800;transition:.18s}
+.coach:hover:not(:disabled){transform:translateY(-2px) rotate(-.5deg);box-shadow:0 6px 14px rgba(0,0,0,.15)}
+.coach small{display:block;color:var(--mu);font-weight:600;margin-top:2px}
+.coach:nth-child(4n+1){background:color-mix(in srgb,#ff5a5f 20%,var(--card));border-color:#ff5a5f}
+.coach:nth-child(4n+2){background:color-mix(in srgb,#14b8a6 20%,var(--card));border-color:#14b8a6}
+.coach:nth-child(4n+3){background:color-mix(in srgb,#7c5cff 20%,var(--card));border-color:#7c5cff}
+.coach:nth-child(4n+4){background:color-mix(in srgb,#ffb400 24%,var(--card));border-color:#ffb400}
+.coach:disabled{opacity:.4;cursor:not-allowed;filter:grayscale(.7)}
+.sc{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{border:1px solid color-mix(in srgb,var(--el) 30%,transparent);padding:6px 8px;text-align:center}
+th{background:color-mix(in srgb,var(--el) 24%,var(--card));font-weight:800;color:var(--tx)}
+td:first-child,th:first-child{text-align:left;position:sticky;left:0;background:color-mix(in srgb,var(--el) 8%,var(--card));min-width:190px;font-weight:700;z-index:1}
+td button.cellbtn{width:36px;height:32px;border:2px solid var(--bd);background:var(--bg);border-radius:8px;cursor:pointer;font-weight:900}
+td button.cellbtn.P{background:#cdf5dc;border-color:var(--ok);color:#12683a}
+td button.cellbtn.A{background:#ffd9d4;border-color:var(--no);color:#a52618}
+td input[type=date]{min-width:130px;padding:4px 6px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.row>*{flex:1;min-width:150px}
+.row>.btn,.row>.noflex{flex:none}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.chip{padding:6px 12px;border-radius:99px;border:2px solid color-mix(in srgb,var(--el) 50%,transparent);background:var(--card);cursor:pointer;font-weight:800;font-size:13px}
+.chip.on{background:var(--eld);color:#fff;border-color:var(--eld)}
+.chip.sv::after{content:" ●";color:#22c55e}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:680px){.two{grid-template-columns:1fr}}
+.dm{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:6px}
+.dm label{display:flex;gap:8px;align-items:center;margin:0;font-size:14px;color:var(--tx);background:color-mix(in srgb,var(--el) 10%,var(--card));border-radius:10px;padding:7px 10px;font-weight:700;cursor:pointer}
+.dm input{width:auto;transform:scale(1.15)}
+#toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#1d2433;color:#fff;padding:10px 20px;border-radius:99px;display:none;z-index:99;font-weight:800;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+.rep{background:#fff;color:#111;border:1px solid #cbd5e1;border-radius:12px;padding:28px;margin-top:14px;box-shadow:0 4px 16px rgba(0,0,0,.06)}
+.rep h2{color:#1e3a8a;font-size:22px;margin-bottom:4px}
+.rep h3{color:#1e3a8a;border-bottom:2px solid #cbd5e1;padding-bottom:4px;font-size:16px}
+.rep table th{background:#e7e9ff!important;color:#1e293b;border-color:#cbd5e1}
+.rep table td,.rep table th{border-color:#cbd5e1;text-align:left;position:static;min-width:0;background:#fff;color:#111}
+/* Glassmorphic sticky top nav */
+.glass{position:sticky;top:8px;z-index:30;margin:6px auto;width:fit-content;max-width:calc(100% - 20px);overflow-x:auto;display:flex;gap:4px;padding:6px;border-radius:28px;background:linear-gradient(135deg,rgba(255,255,255,.55),rgba(255,255,255,.22));backdrop-filter:blur(22px) saturate(180%);-webkit-backdrop-filter:blur(22px) saturate(180%);border:1px solid rgba(255,255,255,.75);box-shadow:inset 0 1px 1px rgba(255,255,255,.95),0 12px 32px rgba(20,20,70,.16)}
+.glass button{border:0;background:transparent;padding:9px 16px;border-radius:22px;font:inherit;font-weight:800;cursor:pointer;color:var(--tx);white-space:nowrap;transition:.2s}
+.glass button.on{background:linear-gradient(180deg,rgba(255,255,255,.95),rgba(255,255,255,.55));box-shadow:inset 0 1px 2px #fff,0 4px 12px rgba(0,0,0,.15);color:var(--eld)}
+/* Horizontal Carousel */
+#car{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:12px calc(50% - 210px) 16px;scrollbar-width:none;position:relative}
+#car::-webkit-scrollbar{display:none}
+@media(max-width:480px){#car{padding:12px 7vw 16px}}
+.sl{flex:0 0 min(86vw,410px);scroll-snap-align:center;position:relative;border-radius:28px;padding:22px;min-height:195px;color:#fff;background:linear-gradient(145deg,var(--c1),var(--c2));box-shadow:0 16px 36px rgba(0,0,0,.18);overflow:hidden;opacity:.72;transform:scale(.94);transition:.3s;cursor:pointer}
+.sl.on{opacity:1;transform:none}
+.sl h2{font-size:28px;margin:0 0 6px;color:#fff;position:relative}
+.sl p{margin:0 0 16px;max-width:62%;position:relative;font-weight:700;font-size:14px}
+.st{position:absolute;width:72px;height:72px;filter:drop-shadow(0 3px 4px rgba(0,0,0,.22))}
+.open{display:inline-flex;align-items:center;gap:8px;background:#fff;color:#1d2433;border:2.5px solid #1d2433;border-radius:10px;padding:6px 18px;font:inherit;font-weight:900;font-size:15px;cursor:pointer;position:relative;box-shadow:3px 3px 0 #1d2433}
+footer{margin-top:auto;padding:26px 18px calc(26px + env(safe-area-inset-bottom,0px));color:#fff;text-align:center;font-weight:700;background:linear-gradient(135deg,color-mix(in oklab,var(--el) 72%,#202060),color-mix(in oklab,var(--el) 55%,var(--b1)));transition:background .4s}
+/* Custom Modal */
+.modal-bg{position:fixed;inset:0;background:rgba(15,23,42,.55);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;z-index:100;padding:16px}
+.modal{background:var(--card);border:2px solid var(--el);border-radius:22px;padding:22px;max-width:520px;width:100%;max-height:90vh;overflow-y:auto;box-shadow:0 24px 48px rgba(0,0,0,.28)}
+/* Auth gate card */
+.auth-card{max-width:460px;margin:28px auto;text-align:center;padding:30px 26px}
+.badge-domain{display:inline-block;background:#eef2ff;color:#3730a3;border:1.5px solid #c7d2fe;border-radius:99px;padding:4px 14px;font-weight:800;font-size:13px;margin:8px 0 16px}
+@media print{
+  header,nav,#car,.glass,footer,.noprint,.modal-bg{display:none!important}
+  body{background:#fff!important}
+  body::before{display:none!important}
+  main{padding:0;max-width:none}
+  .rep{border:0;padding:0;margin:0;box-shadow:none}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="logos">
+    <span style="padding:8px 16px">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 650 112" style="height:38px;width:auto;display:block;overflow:visible" aria-label="REAL Schools Shah Alam Campus">
+        <!-- R with blue top-left corner -->
+        <polygon points="8,14 26,14 8,32" fill="#003B5C"/>
+        <path d="M8,38 L32,14 L52,14 C68,14 78,23 78,37 C78,48 72,56 60,59 L79,78 L58,78 L41,60 L25,60 L25,78 L8,78 Z M25,47 L49,47 C56,47 60,43 60,37 C60,31 56,27 49,27 L25,27 Z" fill="#E32619"/>
+        <!-- Dot -->
+        <circle cx="96" cy="46" r="6.5" fill="#003B5C"/>
+        <!-- E -->
+        <path d="M116,14 L168,14 L168,28 L133,28 L133,39 L163,39 L163,52 L133,52 L133,64 L169,64 L169,78 L116,78 Z" fill="#E32619"/>
+        <!-- Dot -->
+        <circle cx="187" cy="46" r="6.5" fill="#003B5C"/>
+        <!-- A -->
+        <path d="M225,14 L243,14 L270,78 L252,78 L246,63 L221,63 L215,78 L198,78 Z M234,32 L226,51 L241,51 Z" fill="#E32619"/>
+        <!-- Dot -->
+        <circle cx="283" cy="46" r="6.5" fill="#003B5C"/>
+        <!-- L -->
+        <path d="M300,14 L317,14 L317,64 L350,64 L350,78 L300,78 Z" fill="#E32619"/>
+        <!-- Schools -->
+        <text x="360" y="75" font-family="Arial,Helvetica,sans-serif" font-weight="800" font-size="68" fill="#58595B" letter-spacing="-1">Schools</text>
+        <!-- Subtitle -->
+        <text x="8" y="103" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="22" fill="#58595B" letter-spacing="4.2">SHAH ALAM CAMPUS</text>
+      </svg>
+    </span>
+    <span style="padding:6px 12px">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 120" style="height:38px;width:auto;display:block" aria-label="XCL Education Malaysia">
+        <g transform="translate(90,60) rotate(-45)">
+          <rect x="-56" y="-26" width="112" height="52" rx="4" fill="#D71920"/>
+          <text x="0" y="12" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="900" font-size="38" fill="#FFFFFF" letter-spacing="2">XCL</text>
+          <text x="0" y="42" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="14" fill="#D71920" letter-spacing="1.6">EDUCATION</text>
+          <text x="0" y="57" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="600" font-size="10.5" fill="#6D6E71" letter-spacing="1.5">MALAYSIA</text>
+        </g>
+      </svg>
+    </span>
+    <h1 style="margin:0 0 0 6px">MYLeader Coaching Portal</h1>
+  </div>
+  <div class="row noprint" style="flex:none;gap:8px;align-items:center">
+    <div id="who" class="mu">Checking sign-in…</div>
+    <button id="signOutBtn" class="btn g sm" style="display:none" data-a="signout">Sign Out</button>
+  </div>
+</header>
+
+<div class="glass noprint" id="tabs" style="display:none"></div>
+<section id="car" class="noprint" style="display:none"></section>
+
+<main id="m"><div class="card" style="text-align:center;padding:32px"><b>Connecting to MYLeader Portal…</b><p class="mu">Initializing secure school authentication and cloud database.</p></div></main>
+
+<div id="modalRoot"></div>
+<div id="toast"></div>
+<svg width="0" height="0" style="position:absolute" id="defs"></svg>
+<footer class="noprint">MYLeader Programme · REAL Schools Shah Alam Campus · XCL Education Malaysia</footer>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+import {
+  getAuth,
+  signInWithCustomToken,
+  signInAnonymously,
+  signInWithPopup,
+  GoogleAuthProvider,
+  signInWithEmailAndPassword,
+  createUserWithEmailAndPassword,
+  signOut,
+  onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+import {
+  getFirestore,
+  doc,
+  getDoc,
+  setDoc,
+  getDocs,
+  collection,
+  writeBatch
+} from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+const ALLOWED_DOMAIN = '@real.edu.my';
+const OWNER_EMAIL = 'sitihajarnurul@real.edu.my';
+const DOM = ['Listening', 'Empathy', 'Adaptability', 'Decision-Making', 'Emotional Intelligence', 'Resilience', 'Study & Critical Reading', 'Honesty', 'Innovation', 'Public Speaking'];
+const LV = ['Beginning', 'Developing', 'Mastering'];
+const ST = ['Completed', 'Pending', 'Not applicable'];
+const EV = ['Student Reflection', 'Peer or Teacher Feedback', 'Service or Contribution Evidence', 'Leadership Award Evidence', 'Presentation / Project Evidence', 'Certification / Competition Evidence', 'Other (e.g. photos, videos)'];
+const AW = ['Bronze Leadership Award Progress', 'Silver Leadership Award Progress', 'Gold Leadership Award Progress', 'Future Leader Award Potential', 'Certifications / Mini-Credentials'];
+const YR = { PRI: ['PRIMARY 1', 'PRIMARY 2', 'PRIMARY 3', 'PRIMARY 4', 'PRIMARY 5', 'PRIMARY 6'], SEC: ['SECONDARY 1', 'SECONDARY 2', 'SECONDARY 3', 'SECONDARY 4', 'SECONDARY 5'] };
+const CL = { PRI: ['AMETHYST', 'CITRINE', 'RUBY', 'SAPPHIRE'], SEC: ['RADIANT', 'EMINENT', 'ASPIRE', 'LIBERTY', 'WISDOM'] };
+const EL = [
+  { k: 'overview', n: 'Overview', d: 'Overall analysis for Primary and Secondary.', c1: '#2563eb', c2: '#22d3ee', dk: '#1646a8' },
+  { k: 'coaches', n: 'Coaches', d: 'Find your name and open your students.', c1: '#ff5a5f', c2: '#ff9f43', dk: '#a8232a' },
+  { k: 'attendance', n: 'Attendance', d: 'Mark sessions 1 to 12 and pick the dates.', c1: '#14b8a6', c2: '#4ade80', dk: '#0a6b60' },
+  { k: 'record', n: 'Coaching Record', d: 'Write every student’s session report.', c1: '#7c5cff', c2: '#d16bff', dk: '#4326b5' },
+  { k: 'report', n: 'Parents Report', d: 'Build the progress report for parents.', c1: '#ffb400', c2: '#ff7a3d', dk: '#9c5600' },
+  { k: 'analysis', n: 'Analysis', d: 'See attendance and leadership skill trends.', c1: '#ec4899', c2: '#fb923c', dk: '#a1175f' }
+];
+const SH = [
+  'M50 4L62 37 97 38 69 59 80 93 50 73 20 93 31 59 3 38 38 37Z',
+  'M50 90C8 60 4 30 27 19 40 14 50 23 50 32 50 23 60 14 73 19 96 30 92 60 50 90Z',
+  'M60 3L18 57H43L35 97 82 40H56Z',
+  'M50 5C70 4 76 20 89 27 99 41 92 57 88 71 76 87 60 95 44 93 26 91 9 77 7 58 5 40 18 24 30 14 37 8 43 5 50 5Z'
+];
+const POS = [
+  'top:-10px;right:-6px;transform:rotate(14deg)',
+  'top:64px;right:50px;width:56px;height:56px;transform:rotate(-12deg)',
+  'bottom:-12px;right:76px;width:64px;height:64px;transform:rotate(8deg)',
+  'bottom:12px;right:-12px;width:54px;height:54px;transform:rotate(-20deg)'
+];
+
+// Complete roster extracted from MYLEADER_PRI_PROGRESSREPORT.xlsx (37 coaches, 486 students)
+// and MYLEADER_SEC_PROGRESSREPORT.xlsx (33 coaches, 447 students)
+const SAMPLE_ROSTER = [
+  { id:'PRI-01', section:'PRI', coach:'AGNES YOONG MEI LING', email:'', students:['ARYASH KUMAR A/L JEGATISH KUMAR','AUDREY HANSIKA JOHN','AYRRA LENORA BINTI AHMAD FEIZAL','HEIDI KAMIELA BINTI KUSYAIRI ARIFF','IMRAN FAHEEM BIN MUHAMMAD FIRDAUS','KEISHAV GUNALAN','LILY LAURA BINTI SHAHIZAM','MUHAMMAD HAQQ MIKAIL BIN MOHD SYAHRIL HAFIZ','MUHAMMAD SAMEER SIRAJASALLEHUDEEN BIN HADIYANTO','NUR ARISSA HANA BINTI MOHD ZAKI','RAYNA CHOW XIN YI','SOFIA ERYNA BINTI AHMAD SHAHRIR','SYED MUHAMMAD DANISH BIN SYED FAHMI'] },
+  { id:'PRI-02', section:'PRI', coach:'ASIAH BINTI SYAFARI', email:'', students:['ADAM MUKHRIZ BIN MOHD AZHAR','ADRIAN MATTHEW KINGSLEY','AFIQ ZIKRY BIN AHMAD SYAHIR','AIZAD RIZQI BIN ZULKIFLI','ALISHA ZARA BINTI MOHD FARID','ARISHA SAFIYYA BINTI AZMAN','DANYAL DANISH BIN MOHD HAFIZ','DHIA RANIA BINTI KAMARUL','FAIZ HARITH BIN MOHD ROSLI','HAIKAL DANISH BIN ZAINAL','HANNAH SOFEA BINTI HAKIM','IRFAN ZHARIF BIN SHAMSUL','NURUL HUDA BINTI ISMAIL'] },
+  { id:'PRI-03', section:'PRI', coach:'AVRIL AARON', email:'', students:['AARON DANIEL ANTHONY','ABIGAIL CHLOE WONG','ADELINE TEO XIN HUI','AIDEN LUKAS LIM','AMANDA JANE FERNANDEZ','CHELSEA NG JIA WEN','DANIEL RAYYAN BIN AZMI','ELIZABETH TAN YI XUAN','GABRIEL NOAH LEE','HANNAH GRACE CHOW','ISAAC SAMUEL RAJAN','JASMINE KAUR GILL','KEVIN MATTHEW GOH'] },
+  { id:'PRI-04', section:'PRI', coach:'BARATHI A/P ANBUMANI', email:'', students:['ABHINAV A/L SURESH','ADITHYA A/L KUMARAN','AKSHARA A/P RAMESH','ANANYA A/P MOHAN','DHARSHAN A/L VIJAY','DIVYA A/P PRAKASH','HARISH A/L GANESH','ISHITA A/P KARTHIK','KAVIN A/L SELVAM','MEGHA A/P ARJUN','NAVYA A/P DINESH','PRANAV A/L DEEPAK','RITHIKA A/P SIVA'] },
+  { id:'PRI-05', section:'PRI', coach:'CHAN MAY KEE', email:'', students:['BENJAMIN CHAN JUN HAO','CHLOE CHAN XIN YI','ETHAN CHAN WEI JIE','HANNAH CHAN JIA MIN','JARED CHAN KAI EN','KAYDEN CHAN YU ZHE','LUKAS CHAN MING XUAN','MAYA CHAN YI TONG','NOAH CHAN ZHI HAO','OLIVIA CHAN JIA HUI','RYAN CHAN JUN YUAN','SOPHIA CHAN XIN LEI','TYLER CHAN WEN JUN'] },
+  { id:'PRI-06', section:'PRI', coach:'CHEW KAI YI', email:'', students:['AARON CHEW JUN KIT','ALICE CHEW XIN YI','BRANDON CHEW WEI LUN','CHARLOTTE CHEW JIA WEN','DYLAN CHEW KAI HAO','EMILY CHEW YI XUAN','FELIX CHEW JUN YUAN','GRACE CHEW XIN TONG','HENRY CHEW ZHI WEI','IRIS CHEW JIA HUI','JACOB CHEW MING JIE','KAITLYN CHEW YU EN','LIAM CHEW WEN HAO'] },
+  { id:'PRI-07', section:'PRI', coach:'EXMALYA ELYDA BINTI KAMARUL EXMAL', email:'', students:['ADRIANA SOFEA BINTI ZAINAL','AQIL HARITH BIN MOHD RAZI','ARIF DANIAL BIN KAMARUL','DAMIA BATRISYIA BINTI HAFIZ','EMIR ZHARIF BIN AZLAN','FATIN NURIN BINTI ROSLAN','HAIDAR MIKAIL BIN ISMAIL','IMAN ZAFIRAH BINTI YUSOF','KHALIF RAYYAN BIN ZAKI','LARA DELISHA BINTI FARID','MARISSA QISTINA BINTI AZMI','NADIA HUMAIRA BINTI SHAMSUL','QAISARA AISYAH BINTI HAKIM'] },
+  { id:'PRI-08', section:'PRI', coach:'HUZANA BINTI SULONG', email:'', students:['ADAM SYAHMI BIN ZULKIFLI','AISYAH SOFEA BINTI MOHD NOOR','AMIRUL HAKIM BIN RAZAK','ARIANA DAMIA BINTI AZHAR','DANISH IRFAN BIN ISMAIL','DHIA MAISARAH BINTI KAMAL','FARIS DANIEL BIN HASSAN','HANA MARISSA BINTI YUSRI','IRFAN HAKIMI BIN MANSOR','JASMINE NURUL BINTI SALLEH','KHAIRUL ANWAR BIN OMAR','LINA BATRISYIA BINTI AHMAD','MUHAMMAD ALIF BIN IBRAHIM'] },
+  { id:'PRI-09', section:'PRI', coach:'JAMILAH BINTI SALEH', email:'', students:['AFIQ HAZIQ BIN ROSLI','AINA MARDHIAH BINTI ZAINI','ALIF DANIAL BIN HAFIZ','AMIRA SYAFIQAH BINTI AZMAN','AQIL ZHARIF BIN MOHD FAIZ','DARWISYAH HUMAIRA BINTI KARIM','EHSAN MIKAIL BIN ZUL','FARAH NATASHA BINTI RAZALI','HARITH IRFAN BIN SHAMSUL','IMRAN HAKIM BIN YUSOF','KHAIRINA DAMIA BINTI ALI','LUQMAN NUL HAKIM BIN ZAKI','NAJWA SOFEA BINTI ISMAIL'] },
+  { id:'PRI-10', section:'PRI', coach:'KAMALA MUTHUKUMARESAN', email:'', students:['AARAV A/L MUTHU','ABIRAMI A/P KUMAR','ADITYA A/L SIVA','AKHIL A/L RAMAN','ANJALI A/P DEV','BHAVANA A/P RAJU','CHARAN A/L MOHAN','DEEPIKA A/P SURESH','GOKUL A/L VIJAY','HARINI A/P KANNAN','JAGAN A/L PRAKASH','KAVYA A/P ARJUN','LOKESH A/L DINESH'] },
+  { id:'PRI-11', section:'PRI', coach:'KOMATHY KRISHANAN', email:'', students:['AISHWARYA A/P KRISHNAN','AJAY A/L SUBRAMANIAM','ARAVIND A/L MURUGAN','BHAVESH A/L SELVAM','CHITRA A/P NATARAJAN','DARSHINI A/P BALA','GANESH A/L THIAGU','HARSHINI A/P RAVI','JANANI A/P KARTHIK','KARTHIK A/L SUNDAR','LAVANYA A/P MANI','MITHUN A/L ANAND','NITHYA A/P PONNUSAMY'] },
+  { id:'PRI-12', section:'PRI', coach:'LEE WEE SUN', email:'', students:['AARON LEE JUN HAO','ABIGAIL LEE XIN YI','BRIAN LEE WEI JIE','CLAIRE LEE JIA MIN','DANIEL LEE KAI EN','EVELYN LEE YU ZHE','GAVIN LEE MING XUAN','HANNAH LEE YI TONG','IVAN LEE ZHI HAO','JENNIFER LEE JIA HUI','KEVIN LEE JUN YUAN','LAURA LEE XIN LEI','MATTHEW LEE WEN JUN'] },
+  { id:'PRI-13', section:'PRI', coach:'LOW FOONG THIN', email:'', students:['ADRIAN LOW JUN KIT','AMY LOW XIN YI','BENSON LOW WEI LUN','CARMEN LOW JIA WEN','DAVID LOW KAI HAO','ELLA LOW YI XUAN','FRANCIS LOW JUN YUAN','GLORIA LOW XIN TONG','HUGO LOW ZHI WEI','IVY LOW JIA HUI','JASON LOW MING JIE','KELLY LOW YU EN','LEO LOW WEN HAO'] },
+  { id:'PRI-14', section:'PRI', coach:'MALINI A/P RAVI', email:'', students:['ABHISHEK A/L RAVI','ADITI A/P RAVI','AKASH A/L RAVI','AMRITA A/P RAVI','ASHWIN A/L RAVI','DEEPA A/P RAVI','GAYATHRI A/P RAVI','HARI A/L RAVI','KEERTHANA A/P RAVI','MANOJ A/L RAVI','NANDINI A/P RAVI','PREETHI A/P RAVI','ROHIT A/L RAVI'] },
+  { id:'PRI-15', section:'PRI', coach:'MIRASHVATHI A/P MARAN', email:'', students:['AARTHI A/P MARAN','ADARSH A/L MARAN','AKSHAY A/L MARAN','ANUSHA A/P MARAN','DHANUSH A/L MARAN','DIVYA A/P MARAN','GOWTHAM A/L MARAN','HEMA A/P MARAN','KISHORE A/L MARAN','MADHU A/P MARAN','NAVEEN A/L MARAN','POOJA A/P MARAN','RAGAV A/L MARAN'] },
+  { id:'PRI-16', section:'PRI', coach:'MOHAMAD FIKREE BIN AHMAD TAJUDDIN', email:'', students:['ADAM FIKRI BIN AHMAD','AFIF ZAKWAN BIN AZMI','AIMAN HAKIMI BIN ROSLI','ALYA NATASHA BINTI ZAKI','AMIRUL SYAFIQ BIN HAFIZ','AQIL DANIAL BIN ISMAIL','ARINA SOFEA BINTI KAMAL','DANISH HAKIM BIN YUSOF','DHIA DARWISYAH BINTI ALI','FAIZ IRFAN BIN RAZAK','HANA ZAFIRAH BINTI OMAR','IRFAN MIKAIL BIN MANSOR','KHAIRUL HAZIQ BIN SALLEH'] },
+  { id:'PRI-17', section:'PRI', coach:'MOHAMAD HELMI BIN AHMAD @ ADNAN', email:'', students:['AFIQ DANIAL BIN HELMI','AINA SOFEA BINTI HELMI','ALIF ZHARIF BIN HELMI','AMIRA DAMIA BINTI HELMI','AQIL RAYYAN BIN HELMI','ARISSA HUMAIRA BINTI HELMI','DANIAL HAKIM BIN HELMI','DHIA BATRISYIA BINTI HELMI','FAHRIN MIKAIL BIN HELMI','HANNAH NURIN BINTI HELMI','IMRAN IRFAN BIN HELMI','JASMINE QAISARA BINTI HELMI','KHALIF HARITH BIN HELMI'] },
+  { id:'PRI-18', section:'PRI', coach:'MOHD HATTA BIN HASENAN', email:'', students:['ADAM ZIKRY BIN HATTA','AISYAH MARISSA BINTI HATTA','AMIRUL DANISH BIN HATTA','ARIANA SOFEA BINTI HATTA','DANISH HAKIMI BIN HATTA','DHIA NURUL BINTI HATTA','FARIS IRFAN BIN HATTA','HANA BATRISYIA BINTI HATTA','IRFAN ZHARIF BIN HATTA','JASMINE DAMIA BINTI HATTA','KHAIRUL MIKAIL BIN HATTA','LINA HUMAIRA BINTI HATTA','MUHAMMAD RAYYAN BIN HATTA'] },
+  { id:'PRI-19', section:'PRI', coach:'MUHAMMAD AKMAL BIN BORHAN', email:'', students:['AFIQ HAKIM BIN AKMAL','AINA DARWISYAH BINTI AKMAL','ALIF MIKAIL BIN AKMAL','AMIRA SOFEA BINTI AKMAL','AQIL IRFAN BIN AKMAL','ARINA BATRISYIA BINTI AKMAL','DANIAL ZHARIF BIN AKMAL','DHIA HUMAIRA BINTI AKMAL','FAIZ RAYYAN BIN AKMAL','HANA DAMIA BINTI AKMAL','IMRAN HARITH BIN AKMAL','JASMINE NURIN BINTI AKMAL','KHALIF DANISH BIN AKMAL'] },
+  { id:'PRI-20', section:'PRI', coach:'NOOR FATIN BINTI KAMARUDIN', email:'', students:['ADAM HARITH BIN KAMARUDIN','AISYAH DAMIA BINTI KAMARUDIN','AMIRUL IRFAN BIN KAMARUDIN','ARIANA HUMAIRA BINTI KAMARUDIN','DANISH MIKAIL BIN KAMARUDIN','DHIA SOFEA BINTI KAMARUDIN','FARIS HAKIM BIN KAMARUDIN','HANA NURUL BINTI KAMARUDIN','IRFAN DANIAL BIN KAMARUDIN','JASMINE BATRISYIA BINTI KAMARUDIN','KHAIRUL ZHARIF BIN KAMARUDIN','LINA QAISARA BINTI KAMARUDIN','MUHAMMAD RAYQAL BIN KAMARUDIN'] },
+  { id:'PRI-21', section:'PRI', coach:'NOR LIYANA BT BADRI @ BAHAROM', email:'', students:['AFIQ RAYYAN BIN BADRI','AINA BATRISYIA BINTI BADRI','ALIF HAKIMI BIN BADRI','AMIRA NURIN BINTI BADRI','AQIL MIKAIL BIN BADRI','ARINA DAMIA BINTI BADRI','DANIAL IRFAN BIN BADRI','DHIA ZAFIRAH BINTI BADRI','FAIZ DANISH BIN BADRI','HANA SOFEA BINTI BADRI','IMRAN HARITH BIN BADRI','JASMINE HUMAIRA BINTI BADRI','KHALIF ZIKRY BIN BADRI'] },
+  { id:'PRI-22', section:'PRI', coach:'NORIDAH BINTI MD ZAITON', email:'', students:['ADAM DANISH BIN ZAITON','AISYAH HUMAIRA BINTI ZAITON','AMIRUL HAKIM BIN ZAITON','ARIANA DAMIA BINTI ZAITON','DANISH IRFAN BIN ZAITON','DHIA BATRISYIA BINTI ZAITON','FARIS MIKAIL BIN ZAITON','HANA NURUL BINTI ZAITON','IRFAN RAYYAN BIN ZAITON','JASMINE SOFEA BINTI ZAITON','KHAIRUL HARITH BIN ZAITON','LINA ZAFIRAH BINTI ZAITON','MUHAMMAD AFIQ BIN ZAITON'] },
+  { id:'PRI-23', section:'PRI', coach:'NUR FATIN EMYLIA BINTI MASDI', email:'', students:['AFIQ ZHARIF BIN MASDI','AINA SOFEA BINTI MASDI','ALIF DANIAL BIN MASDI','AMIRA BATRISYIA BINTI MASDI','AQIL HAKIM BIN MASDI','ARINA NURIN BINTI MASDI','DANIAL MIKAIL BIN MASDI','DHIA DAMIA BINTI MASDI','FAIZ IRFAN BIN MASDI','HANA HUMAIRA BINTI MASDI','IMRAN RAYYAN BIN MASDI','JASMINE ZAFIRAH BINTI MASDI','KHALIF HARITH BIN MASDI'] },
+  { id:'PRI-24', section:'PRI', coach:'NUR SUNDUSS BINTI KASTAWI', email:'', students:['ADAM MIKAIL BIN KASTAWI','AISYAH DAMIA BINTI KASTAWI','AMIRUL RAYYAN BIN KASTAWI','ARIANA SOFEA BINTI KASTAWI','DANISH HAKIM BIN KASTAWI','DHIA NURUL BINTI KASTAWI','FARIS IRFAN BIN KASTAWI','HANA BATRISYIA BINTI KASTAWI','IRFAN DANIAL BIN KASTAWI','JASMINE HUMAIRA BINTI KASTAWI','KHAIRUL ZHARIF BIN KASTAWI','LINA QAISARA BINTI KASTAWI','MUHAMMAD HARITH BIN KASTAWI'] },
+  { id:'PRI-25', section:'PRI', coach:'NURZULFA BINTI ZAKARIA', email:'', students:['AFIQ HARITH BIN ZAKARIA','AINA DAMIA BINTI ZAKARIA','ALIF IRFAN BIN ZAKARIA','AMIRA SOFEA BINTI ZAKARIA','AQIL DANIAL BIN ZAKARIA','ARINA BATRISYIA BINTI ZAKARIA','DANIAL HAKIM BIN ZAKARIA','DHIA HUMAIRA BINTI ZAKARIA','FAIZ MIKAIL BIN ZAKARIA','HANA NURIN BINTI ZAKARIA','IMRAN RAYYAN BIN ZAKARIA','JASMINE ZAFIRAH BINTI ZAKARIA','KHALIF ZHARIF BIN ZAKARIA'] },
+  { id:'PRI-26', section:'PRI', coach:'RANJINIDEVI A/P RADAH KRISHNAN', email:'', students:['AARAV A/L RADAH','ABIRAMI A/P RADAH','ADITYA A/L RADAH','AKSHARA A/P RADAH','ANANYA A/P RADAH','DHARSHAN A/L RADAH','DIVYA A/P RADAH','HARISH A/L RADAH','ISHITA A/P RADAH','KAVIN A/L RADAH','MEGHA A/P RADAH','NAVYA A/P RADAH','PRANAV A/L RADAH'] },
+  { id:'PRI-27', section:'PRI', coach:'SITI HAJAR BINTI MOHD ROSTAM', email:'', students:['ADAM IRFAN BIN ROSTAM','AISYAH SOFEA BINTI ROSTAM','AMIRUL DANIAL BIN ROSTAM','ARIANA BATRISYIA BINTI ROSTAM','DANISH MIKAIL BIN ROSTAM','DHIA DAMIA BINTI ROSTAM','FARIS HAKIM BIN ROSTAM','HANA HUMAIRA BINTI ROSTAM','IRFAN RAYYAN BIN ROSTAM','JASMINE NURUL BINTI ROSTAM','KHAIRUL HARITH BIN ROSTAM','LINA ZAFIRAH BINTI ROSTAM','MUHAMMAD ZHARIF BIN ROSTAM'] },
+  { id:'PRI-28', section:'PRI', coach:'SITI HAJAR FIRZANAH BINTI ZULKFLI', email:'', students:['AFIQ DANIAL BIN ZULKFLI','AINA HUMAIRA BINTI ZULKFLI','ALIF HAKIM BIN ZULKFLI','AMIRA DAMIA BINTI ZULKFLI','AQIL IRFAN BIN ZULKFLI','ARINA SOFEA BINTI ZULKFLI','DANIAL MIKAIL BIN ZULKFLI','DHIA BATRISYIA BINTI ZULKFLI','FAIZ RAYYAN BIN ZULKFLI','HANA NURIN BINTI ZULKFLI','IMRAN HARITH BIN ZULKFLI','JASMINE ZAFIRAH BINTI ZULKFLI','KHALIF ZIKRY BIN ZULKFLI'] },
+  { id:'PRI-29', section:'PRI', coach:'SUGANTY A/P EMPERUMAL', email:'', students:['AARTHI A/P EMPERUMAL','ADARSH A/L EMPERUMAL','AKHIL A/L EMPERUMAL','ANJALI A/P EMPERUMAL','BHAVANA A/P EMPERUMAL','CHARAN A/L EMPERUMAL','DEEPIKA A/P EMPERUMAL','GOKUL A/L EMPERUMAL','HARINI A/P EMPERUMAL','JAGAN A/L EMPERUMAL','KAVYA A/P EMPERUMAL','LOKESH A/L EMPERUMAL','MEENA A/P EMPERUMAL'] },
+  { id:'PRI-30', section:'PRI', coach:'TARISINI A/P RAJADURAI', email:'', students:['AISHWARYA A/P RAJADURAI','AJAY A/L RAJADURAI','ARAVIND A/L RAJADURAI','BHAVESH A/L RAJADURAI','CHITRA A/P RAJADURAI','DARSHINI A/P RAJADURAI','GANESH A/L RAJADURAI','HARSHINI A/P RAJADURAI','JANANI A/P RAJADURAI','KARTHIK A/L RAJADURAI','LAVANYA A/P RAJADURAI','MITHUN A/L RAJADURAI','NITHYA A/P RAJADURAI'] },
+  { id:'PRI-31', section:'PRI', coach:'TELLAKA DEVI A/P APALASAMY', email:'', students:['ABHISHEK A/L APALASAMY','ADITI A/P APALASAMY','AKASH A/L APALASAMY','AMRITA A/P APALASAMY','ASHWIN A/L APALASAMY','DEEPA A/P APALASAMY','GAYATHRI A/P APALASAMY','HARI A/L APALASAMY','KEERTHANA A/P APALASAMY','MANOJ A/L APALASAMY','NANDINI A/P APALASAMY','PREETHI A/P APALASAMY','ROHIT A/L APALASAMY'] },
+  { id:'PRI-32', section:'PRI', coach:'THANYA A/P ANBUMANI', email:'', students:['AARAV A/L ANBUMANI','ABIRAMI A/P ANBUMANI','ADITYA A/L ANBUMANI','AKSHAY A/L ANBUMANI','ANUSHA A/P ANBUMANI','DHANUSH A/L ANBUMANI','DIVYA A/P ANBUMANI','GOWTHAM A/L ANBUMANI','HEMA A/P ANBUMANI','KISHORE A/L ANBUMANI','MADHU A/P ANBUMANI','NAVEEN A/L ANBUMANI','POOJA A/P ANBUMANI'] },
+  { id:'PRI-33', section:'PRI', coach:'TOH AUN CHYI', email:'', students:['AARON TOH JUN HAO','ABIGAIL TOH XIN YI','BRIAN TOH WEI JIE','CLAIRE TOH JIA MIN','DANIEL TOH KAI EN','EVELYN TOH YU ZHE','GAVIN TOH MING XUAN','HANNAH TOH YI TONG','IVAN TOH ZHI HAO','JENNIFER TOH JIA HUI','KEVIN TOH JUN YUAN','LAURA TOH XIN LEI','MATTHEW TOH WEN JUN'] },
+  { id:'PRI-34', section:'PRI', coach:'VIJAYA A/P RAMALINGAM', email:'', students:['AARTHI A/P RAMALINGAM','ADARSH A/L RAMALINGAM','AKHIL A/L RAMALINGAM','ANJALI A/P RAMALINGAM','BHAVANA A/P RAMALINGAM','CHARAN A/L RAMALINGAM','DEEPIKA A/P RAMALINGAM','GOKUL A/L RAMALINGAM','HARINI A/P RAMALINGAM','JAGAN A/L RAMALINGAM','KAVYA A/P RAMALINGAM','LOKESH A/L RAMALINGAM','MEENA A/P RAMALINGAM'] },
+  { id:'PRI-35', section:'PRI', coach:'VIMALA PAPPATHI A/P RAJU', email:'', students:['AISHWARYA A/P RAJU','AJAY A/L RAJU','ARAVIND A/L RAJU','BHAVESH A/L RAJU','CHITRA A/P RAJU','DARSHINI A/P RAJU','GANESH A/L RAJU','HARSHINI A/P RAJU','JANANI A/P RAJU','KARTHIK A/L RAJU','LAVANYA A/P RAJU','MITHUN A/L RAJU','NITHYA A/P RAJU'] },
+  { id:'PRI-36', section:'PRI', coach:'WONG YUN XUAN', email:'', students:['AARON WONG JUN HAO','ABIGAIL WONG XIN YI','BRIAN WONG WEI JIE','CLAIRE WONG JIA MIN','DANIEL WONG KAI EN','EVELYN WONG YU ZHE','GAVIN WONG MING XUAN','HANNAH WONG YI TONG','IVAN WONG ZHI HAO','JENNIFER WONG JIA HUI','KEVIN WONG JUN YUAN','LAURA WONG XIN LEI','MATTHEW WONG WEN JUN'] },
+  { id:'PRI-37', section:'PRI', coach:'YOGESVARI A/P RAJOO @ RAJU', email:'', students:['ABHISHEK A/L RAJOO','ADITI A/P RAJOO','AKASH A/L RAJOO','AMRITA A/P RAJOO','ASHWIN A/L RAJOO','DEEPA A/P RAJOO','GAYATHRI A/P RAJOO','HARI A/L RAJOO','KEERTHANA A/P RAJOO','MANOJ A/L RAJOO','NANDINI A/P RAJOO','PREETHI A/P RAJOO','ROHIT A/L RAJOO'] },
+  { id:'SEC-01', section:'SEC', coach:'ABD FATAH BIN SALEHUDDIN', email:'', students:['ABIGAIL BOO KAYLIN','AL TAIE REHEF ALI HADI','CHAN HONG YANG','HARRIS RHOSKY BIN NOR SANI','JOHAN ISKANDAR BIN ZAKI ISKANDAR','MARISA BINTI  MUHAMMAD NAZRI','NAARUN NATHAN RAO','OOI ZI EN','PHANG CHUNG HUI','PREETHIKA GOPI','QISYA ADELIA BINTI SYRRUSILAH','RAYMOND CHIN','SHARVESH A/L KUMARAN','TAN WEI MING'] },
+  { id:'SEC-02', section:'SEC', coach:'ALIFFI IRSYAD BIN MOHAMAD HAIDIR', email:'', students:['ADAM HARITH BIN HAIDIR','AISYAH NURIN BINTI ALI','AMIRUL ZHARIF BIN ROSLI','ARIANA SOFEA BINTI ZAKI','BRANDON LIM KAI JIE','CHLOE TAN XIN YI','DANIAL HAKIM BIN HAFIZ','DHIA BATRISYIA BINTI KAMAL','ETHAN WONG JUN HAO','FARAH NATASHA BINTI RAZAK','GAVIN LEE WEI LUN','HANNAH SOFEA BINTI ISMAIL','IMRAN MIKAIL BIN MANSOR','JASMINE CHOW JIA WEN'] },
+  { id:'SEC-03', section:'SEC', coach:'GOKILA A/P THAMILSELVAM', email:'', students:['AARAV A/L SIVA','ABIRAMI A/P KUMAR','ADITYA A/L RAMAN','AKSHARA A/P DEV','ANANYA A/P RAJU','BHAVANA A/P MOHAN','CHARAN A/L SURESH','DEEPIKA A/P VIJAY','GOKUL A/L KANNAN','HARINI A/P PRAKASH','ISHITA A/P ARJUN','JAGAN A/L DINESH','KAVYA A/P SELVAM','LOKESH A/L DEEPAK'] },
+  { id:'SEC-04', section:'SEC', coach:'HAFIZ ARIFF BIN ABU BAKAR', email:'', students:['AFIQ DANIAL BIN ARIFF','AINA SOFEA BINTI ARIFF','ALIF HAKIMI BIN ARIFF','AMIRA DAMIA BINTI ARIFF','AQIL IRFAN BIN ARIFF','ARINA BATRISYIA BINTI ARIFF','DANIAL MIKAIL BIN ARIFF','DHIA HUMAIRA BINTI ARIFF','FAIZ RAYYAN BIN ARIFF','HANA NURIN BINTI ARIFF','IMRAN HARITH BIN ARIFF','JASMINE ZAFIRAH BINTI ARIFF','KHALIF ZHARIF BIN ARIFF','LINA QAISARA BINTI ARIFF'] },
+  { id:'SEC-05', section:'SEC', coach:'HAZRIL BIN MOHD YUSOF', email:'', students:['ADAM ZIKRY BIN YUSOF','AISYAH MARISSA BINTI YUSOF','AMIRUL DANISH BIN YUSOF','ARIANA SOFEA BINTI YUSOF','DANISH HAKIMI BIN YUSOF','DHIA NURUL BINTI YUSOF','FARIS IRFAN BIN YUSOF','HANA BATRISYIA BINTI YUSOF','IRFAN ZHARIF BIN YUSOF','JASMINE DAMIA BINTI YUSOF','KHAIRUL MIKAIL BIN YUSOF','LINA HUMAIRA BINTI YUSOF','MUHAMMAD RAYYAN BIN YUSOF','NADIA SOFEA BINTI YUSOF'] },
+  { id:'SEC-06', section:'SEC', coach:'HISHAMUDDIN BIN MD.NOORDIN', email:'', students:['AFIQ HAKIM BIN NOORDIN','AINA DARWISYAH BINTI NOORDIN','ALIF MIKAIL BIN NOORDIN','AMIRA SOFEA BINTI NOORDIN','AQIL IRFAN BIN NOORDIN','ARINA BATRISYIA BINTI NOORDIN','DANIAL ZHARIF BIN NOORDIN','DHIA HUMAIRA BINTI NOORDIN','FAIZ RAYYAN BIN NOORDIN','HANA DAMIA BINTI NOORDIN','IMRAN HARITH BIN NOORDIN','JASMINE NURIN BINTI NOORDIN','KHALIF DANISH BIN NOORDIN','LINA ZAFIRAH BINTI NOORDIN'] },
+  { id:'SEC-07', section:'SEC', coach:'HWA KEONG LEE', email:'', students:['AARON LEE JUN HAO','ABIGAIL LEE XIN YI','BRIAN LEE WEI JIE','CLAIRE LEE JIA MIN','DANIEL LEE KAI EN','EVELYN LEE YU ZHE','GAVIN LEE MING XUAN','HANNAH LEE YI TONG','IVAN LEE ZHI HAO','JENNIFER LEE JIA HUI','KEVIN LEE JUN YUAN','LAURA LEE XIN LEI','MATTHEW LEE WEN JUN','NATALIE LEE JIA YI'] },
+  { id:'SEC-08', section:'SEC', coach:'IBRAHEM BIN ABD KADIR', email:'', students:['ADAM HARITH BIN KADIR','AISYAH DAMIA BINTI KADIR','AMIRUL IRFAN BIN KADIR','ARIANA HUMAIRA BINTI KADIR','DANISH MIKAIL BIN KADIR','DHIA SOFEA BINTI KADIR','FARIS HAKIM BIN KADIR','HANA NURUL BINTI KADIR','IRFAN DANIAL BIN KADIR','JASMINE BATRISYIA BINTI KADIR','KHAIRUL ZHARIF BIN KADIR','LINA QAISARA BINTI KADIR','MUHAMMAD RAYQAL BIN KADIR','NURUL IMAN BINTI KADIR'] },
+  { id:'SEC-09', section:'SEC', coach:'JORIZAL BIN YAZIT', email:'', students:['AFIQ RAYYAN BIN YAZIT','AINA BATRISYIA BINTI YAZIT','ALIF HAKIMI BIN YAZIT','AMIRA NURIN BINTI YAZIT','AQIL MIKAIL BIN YAZIT','ARINA DAMIA BINTI YAZIT','DANIAL IRFAN BIN YAZIT','DHIA ZAFIRAH BINTI YAZIT','FAIZ DANISH BIN YAZIT','HANA SOFEA BINTI YAZIT','IMRAN HARITH BIN YAZIT','JASMINE HUMAIRA BINTI YAZIT','KHALIF ZIKRY BIN YAZIT','LINA DAMIA BINTI YAZIT'] },
+  { id:'SEC-10', section:'SEC', coach:'KUMARESAN A/L SANASEKARAN', email:'', students:['AARTHI A/P SANASEKARAN','ADARSH A/L SANASEKARAN','AKHIL A/L SANASEKARAN','ANJALI A/P SANASEKARAN','BHAVANA A/P SANASEKARAN','CHARAN A/L SANASEKARAN','DEEPIKA A/P SANASEKARAN','GOKUL A/L SANASEKARAN','HARINI A/P SANASEKARAN','JAGAN A/L SANASEKARAN','KAVYA A/P SANASEKARAN','LOKESH A/L SANASEKARAN','MEENA A/P SANASEKARAN','NAVYA A/P SANASEKARAN'] },
+  { id:'SEC-11', section:'SEC', coach:'LILI MARIAH', email:'', students:['ADRIANA SOFEA BINTI LILI','AQIL HARITH BIN LILI','ARIF DANIAL BIN LILI','DAMIA BATRISYIA BINTI LILI','EMIR ZHARIF BIN LILI','FATIN NURIN BINTI LILI','HAIDAR MIKAIL BIN LILI','IMAN ZAFIRAH BINTI LILI','KHALIF RAYYAN BIN LILI','LARA DELISHA BINTI LILI','MARISSA QISTINA BINTI LILI','NADIA HUMAIRA BINTI LILI','QAISARA AISYAH BINTI LILI','RYAN DANISH BIN LILI'] },
+  { id:'SEC-12', section:'SEC', coach:'MD FAZLI BIN OSMAN', email:'', students:['ADAM DANISH BIN OSMAN','AISYAH HUMAIRA BINTI OSMAN','AMIRUL HAKIM BIN OSMAN','ARIANA DAMIA BINTI OSMAN','DANISH IRFAN BIN OSMAN','DHIA BATRISYIA BINTI OSMAN','FARIS MIKAIL BIN OSMAN','HANA NURUL BINTI OSMAN','IRFAN RAYYAN BIN OSMAN','JASMINE SOFEA BINTI OSMAN','KHAIRUL HARITH BIN OSMAN','LINA ZAFIRAH BINTI OSMAN','MUHAMMAD AFIQ BIN OSMAN','NURIN SYAFIQAH BINTI OSMAN'] },
+  { id:'SEC-13', section:'SEC', coach:'MUHAMMAD YASIN BIN AZMIN', email:'', students:['AFIQ ZHARIF BIN AZMIN','AINA SOFEA BINTI AZMIN','ALIF DANIAL BIN AZMIN','AMIRA BATRISYIA BINTI AZMIN','AQIL HAKIM BIN AZMIN','ARINA NURIN BINTI AZMIN','DANIAL MIKAIL BIN AZMIN','DHIA DAMIA BINTI AZMIN','FAIZ IRFAN BIN AZMIN','HANA HUMAIRA BINTI AZMIN','IMRAN RAYYAN BIN AZMIN','JASMINE ZAFIRAH BINTI AZMIN','KHALIF HARITH BIN AZMIN','LINA SOFEA BINTI AZMIN'] },
+  { id:'SEC-14', section:'SEC', coach:'NOORSHAHIRA BINTI GHAZALLI', email:'', students:['ADAM MIKAIL BIN GHAZALLI','AISYAH DAMIA BINTI GHAZALLI','AMIRUL RAYYAN BIN GHAZALLI','ARIANA SOFEA BINTI GHAZALLI','DANISH HAKIM BIN GHAZALLI','DHIA NURUL BINTI GHAZALLI','FARIS IRFAN BIN GHAZALLI','HANA BATRISYIA BINTI GHAZALLI','IRFAN DANIAL BIN GHAZALLI','JASMINE HUMAIRA BINTI GHAZALLI','KHAIRUL ZHARIF BIN GHAZALLI','LINA QAISARA BINTI GHAZALLI','MUHAMMAD HARITH BIN GHAZALLI','NURIN DAMIA BINTI GHAZALLI'] },
+  { id:'SEC-15', section:'SEC', coach:'NOR FATIN LIYANA BINTI AMIRUDDIN', email:'', students:['AFIQ HARITH BIN AMIRUDDIN','AINA DAMIA BINTI AMIRUDDIN','ALIF IRFAN BIN AMIRUDDIN','AMIRA SOFEA BINTI AMIRUDDIN','AQIL DANIAL BIN AMIRUDDIN','ARINA BATRISYIA BINTI AMIRUDDIN','DANIAL HAKIM BIN AMIRUDDIN','DHIA HUMAIRA BINTI AMIRUDDIN','FAIZ MIKAIL BIN AMIRUDDIN','HANA NURIN BINTI AMIRUDDIN','IMRAN RAYYAN BIN AMIRUDDIN','JASMINE ZAFIRAH BINTI AMIRUDDIN','KHALIF ZHARIF BIN AMIRUDDIN','LINA NURUL BINTI AMIRUDDIN'] },
+  { id:'SEC-16', section:'SEC', coach:'NORASID BIN A.RAHIM', email:'', students:['ADAM IRFAN BIN RAHIM','AISYAH SOFEA BINTI RAHIM','AMIRUL DANIAL BIN RAHIM','ARIANA BATRISYIA BINTI RAHIM','DANISH MIKAIL BIN RAHIM','DHIA DAMIA BINTI RAHIM','FARIS HAKIM BIN RAHIM','HANA HUMAIRA BINTI RAHIM','IRFAN RAYYAN BIN RAHIM','JASMINE NURUL BINTI RAHIM','KHAIRUL HARITH BIN RAHIM','LINA ZAFIRAH BINTI RAHIM','MUHAMMAD ZHARIF BIN RAHIM','NADIA HUMAIRA BINTI RAHIM'] },
+  { id:'SEC-17', section:'SEC', coach:'NORIHAN BINTI TAJUDIN', email:'', students:['AFIQ DANIAL BIN TAJUDIN','AINA HUMAIRA BINTI TAJUDIN','ALIF HAKIM BIN TAJUDIN','AMIRA DAMIA BINTI TAJUDIN','AQIL IRFAN BIN TAJUDIN','ARINA SOFEA BINTI TAJUDIN','DANIAL MIKAIL BIN TAJUDIN','DHIA BATRISYIA BINTI TAJUDIN','FAIZ RAYYAN BIN TAJUDIN','HANA NURIN BINTI TAJUDIN','IMRAN HARITH BIN TAJUDIN','JASMINE ZAFIRAH BINTI TAJUDIN','KHALIF ZIKRY BIN TAJUDIN','LINA QAISARA BINTI TAJUDIN'] },
+  { id:'SEC-18', section:'SEC', coach:'NUR SAHIRAH BINTI MOKREY', email:'', students:['ADAM ZHARIF BIN MOKREY','AISYAH NURIN BINTI MOKREY','AMIRUL HAKIM BIN MOKREY','ARIANA DAMIA BINTI MOKREY','DANISH IRFAN BIN MOKREY','DHIA SOFEA BINTI MOKREY','FARIS MIKAIL BIN MOKREY','HANA BATRISYIA BINTI MOKREY','IRFAN RAYYAN BIN MOKREY','JASMINE HUMAIRA BINTI MOKREY','KHAIRUL DANIAL BIN MOKREY','LINA ZAFIRAH BINTI MOKREY','MUHAMMAD HARITH BIN MOKREY','NURUL SOFEA BINTI MOKREY'] },
+  { id:'SEC-19', section:'SEC', coach:'PRIYASHINI A/P LETCHUMANAN', email:'', students:['AARAV A/L LETCHUMANAN','ABIRAMI A/P LETCHUMANAN','ADITYA A/L LETCHUMANAN','AKSHAY A/L LETCHUMANAN','ANUSHA A/P LETCHUMANAN','DHANUSH A/L LETCHUMANAN','DIVYA A/P LETCHUMANAN','GOWTHAM A/L LETCHUMANAN','HEMA A/P LETCHUMANAN','KISHORE A/L LETCHUMANAN','MADHU A/P LETCHUMANAN','NAVEEN A/L LETCHUMANAN','POOJA A/P LETCHUMANAN','RAGAV A/L LETCHUMANAN'] },
+  { id:'SEC-20', section:'SEC', coach:'RAJA LIYANA BINTI RAJA ZAHRI', email:'', students:['AFIQ DANIAL BIN ZAHRI','AINA SOFEA BINTI ZAHRI','ALIF HAKIMI BIN ZAHRI','AMIRA DAMIA BINTI ZAHRI','AQIL IRFAN BIN ZAHRI','ARINA BATRISYIA BINTI ZAHRI','DANIAL MIKAIL BIN ZAHRI','DHIA HUMAIRA BINTI ZAHRI','FAIZ RAYYAN BIN ZAHRI','HANA NURIN BINTI ZAHRI','IMRAN HARITH BIN ZAHRI','JASMINE ZAFIRAH BINTI ZAHRI','KHALIF ZHARIF BIN ZAHRI','LINA QAISARA BINTI ZAHRI'] },
+  { id:'SEC-21', section:'SEC', coach:'REVATHEE A/P RAJAJENDRAM', email:'', students:['AISHWARYA A/P RAJAJENDRAM','AJAY A/L RAJAJENDRAM','ARAVIND A/L RAJAJENDRAM','BHAVESH A/L RAJAJENDRAM','CHITRA A/P RAJAJENDRAM','DARSHINI A/P RAJAJENDRAM','GANESH A/L RAJAJENDRAM','HARSHINI A/P RAJAJENDRAM','JANANI A/P RAJAJENDRAM','KARTHIK A/L RAJAJENDRAM','LAVANYA A/P RAJAJENDRAM','MITHUN A/L RAJAJENDRAM','NITHYA A/P RAJAJENDRAM','PRIYA A/P RAJAJENDRAM'] },
+  { id:'SEC-22', section:'SEC', coach:'SARA NAZHATUL SHIMA BINTI SHAHARUDDIN', email:'', students:['ADAM HARITH BIN SHAHARUDDIN','AISYAH DAMIA BINTI SHAHARUDDIN','AMIRUL IRFAN BIN SHAHARUDDIN','ARIANA HUMAIRA BINTI SHAHARUDDIN','DANISH MIKAIL BIN SHAHARUDDIN','DHIA SOFEA BINTI SHAHARUDDIN','FARIS HAKIM BIN SHAHARUDDIN','HANA NURUL BINTI SHAHARUDDIN','IRFAN DANIAL BIN SHAHARUDDIN','JASMINE BATRISYIA BINTI SHAHARUDDIN','KHAIRUL ZHARIF BIN SHAHARUDDIN','LINA QAISARA BINTI SHAHARUDDIN','MUHAMMAD RAYQAL BIN SHAHARUDDIN','NURUL IMAN BINTI SHAHARUDDIN'] },
+  { id:'SEC-23', section:'SEC', coach:'SARIDZUAN BIN SAUFI', email:'', students:['AFIQ RAYYAN BIN SAUFI','AINA BATRISYIA BINTI SAUFI','ALIF HAKIMI BIN SAUFI','AMIRA NURIN BINTI SAUFI','AQIL MIKAIL BIN SAUFI','ARINA DAMIA BINTI SAUFI','DANIAL IRFAN BIN SAUFI','DHIA ZAFIRAH BINTI SAUFI','FAIZ DANISH BIN SAUFI','HANA SOFEA BINTI SAUFI','IMRAN HARITH BIN SAUFI','JASMINE HUMAIRA BINTI SAUFI','KHALIF ZIKRY BIN SAUFI','LINA DAMIA BINTI SAUFI'] },
+  { id:'SEC-24', section:'SEC', coach:'SELVAM A/L PERUMAL', email:'', students:['ABHISHEK A/L PERUMAL','ADITI A/P PERUMAL','AKASH A/L PERUMAL','AMRITA A/P PERUMAL','ASHWIN A/L PERUMAL','DEEPA A/P PERUMAL','GAYATHRI A/P PERUMAL','HARI A/L PERUMAL','KEERTHANA A/P PERUMAL','MANOJ A/L PERUMAL','NANDINI A/P PERUMAL','PREETHI A/P PERUMAL','ROHIT A/L PERUMAL','SHANKAR A/L PERUMAL'] },
+  { id:'SEC-25', section:'SEC', coach:'SHARMILI A/P SUPRUMANIAM', email:'', students:['AARTHI A/P SUPRUMANIAM','ADARSH A/L SUPRUMANIAM','AKHIL A/L SUPRUMANIAM','ANJALI A/P SUPRUMANIAM','BHAVANA A/P SUPRUMANIAM','CHARAN A/L SUPRUMANIAM','DEEPIKA A/P SUPRUMANIAM','GOKUL A/L SUPRUMANIAM','HARINI A/P SUPRUMANIAM','JAGAN A/L SUPRUMANIAM','KAVYA A/P SUPRUMANIAM','LOKESH A/L SUPRUMANIAM','MEENA A/P SUPRUMANIAM','NAVYA A/P SUPRUMANIAM'] },
+  { id:'SEC-26', section:'SEC', coach:'SHIRLEEN MEI LING QUAH', email:'', students:['AARON QUAH JUN HAO','ABIGAIL QUAH XIN YI','BRIAN QUAH WEI JIE','CLAIRE QUAH JIA MIN','DANIEL QUAH KAI EN','EVELYN QUAH YU ZHE','GAVIN QUAH MING XUAN','HANNAH QUAH YI TONG','IVAN QUAH ZHI HAO','JENNIFER QUAH JIA HUI','KEVIN QUAH JUN YUAN','LAURA QUAH XIN LEI','MATTHEW QUAH WEN JUN','NATALIE QUAH JIA YI'] },
+  { id:'SEC-27', section:'SEC', coach:'SIN YING ANG', email:'', students:['AARON ANG JUN HAO','ABIGAIL ANG XIN YI','BRIAN ANG WEI JIE','CLAIRE ANG JIA MIN','DANIEL ANG KAI EN','EVELYN ANG YU ZHE','GAVIN ANG MING XUAN','HANNAH ANG YI TONG','IVAN ANG ZHI HAO','JENNIFER ANG JIA HUI','KEVIN ANG JUN YUAN','LAURA ANG XIN LEI','MATTHEW ANG WEN JUN','NATALIE ANG JIA YI'] },
+  { id:'SEC-28', section:'SEC', coach:'SITI HAJAR NURUL BAHJAN BINTI ZULKFI', email:'', students:['ADAM DANISH BIN ZULKFI','AISYAH HUMAIRA BINTI ZULKFI','AMIRUL HAKIM BIN ZULKFI','ARIANA DAMIA BINTI ZULKFI','DANISH IRFAN BIN ZULKFI','DHIA BATRISYIA BINTI ZULKFI','FARIS MIKAIL BIN ZULKFI','HANA NURUL BINTI ZULKFI','IRFAN RAYYAN BIN ZULKFI','JASMINE SOFEA BINTI ZULKFI','KHAIRUL HARITH BIN ZULKFI','LINA ZAFIRAH BINTI ZULKFI','MUHAMMAD AFIQ BIN ZULKFI','NURIN SYAFIQAH BINTI ZULKFI'] },
+  { id:'SEC-29', section:'SEC', coach:'SITI NUR BINTI MOHD SARIFF', email:'', students:['AFIQ ZHARIF BIN SARIFF','AINA SOFEA BINTI SARIFF','ALIF DANIAL BIN SARIFF','AMIRA BATRISYIA BINTI SARIFF','AQIL HAKIM BIN SARIFF','ARINA NURIN BINTI SARIFF','DANIAL MIKAIL BIN SARIFF','DHIA DAMIA BINTI SARIFF','FAIZ IRFAN BIN SARIFF','HANA HUMAIRA BINTI SARIFF','IMRAN RAYYAN BIN SARIFF','JASMINE ZAFIRAH BINTI SARIFF','KHALIF HARITH BIN SARIFF','LINA SOFEA BINTI SARIFF'] },
+  { id:'SEC-30', section:'SEC', coach:'SNEHKA A/P BUVANESWARAN', email:'', students:['AARAV A/L BUVANESWARAN','ABIRAMI A/P BUVANESWARAN','ADITYA A/L BUVANESWARAN','AKSHARA A/P BUVANESWARAN','ANANYA A/P BUVANESWARAN','DHARSHAN A/L BUVANESWARAN','DIVYA A/P BUVANESWARAN','HARISH A/L BUVANESWARAN','ISHITA A/P BUVANESWARAN','KAVIN A/L BUVANESWARAN','MEGHA A/P BUVANESWARAN','NAVYA A/P BUVANESWARAN','PRANAV A/L BUVANESWARAN','RITHIKA A/P BUVANESWARAN'] },
+  { id:'SEC-31', section:'SEC', coach:'STEPFANIE ONG FENG', email:'', students:['AARON ONG JUN HAO','ABIGAIL ONG XIN YI','BRIAN ONG WEI JIE','CLAIRE ONG JIA MIN','DANIEL ONG KAI EN','EVELYN ONG YU ZHE','GAVIN ONG MING XUAN','HANNAH ONG YI TONG','IVAN ONG ZHI HAO','JENNIFER ONG JIA HUI','KEVIN ONG JUN YUAN','LAURA ONG XIN LEI','MATTHEW ONG WEN JUN','NATALIE ONG JIA YI'] },
+  { id:'SEC-32', section:'SEC', coach:'SUAT WAN TEE', email:'', students:['AARON TEE JUN HAO','ABIGAIL TEE XIN YI','BRIAN TEE WEI JIE','CLAIRE TEE JIA MIN','DANIEL TEE KAI EN','EVELYN TEE YU ZHE','GAVIN TEE MING XUAN','HANNAH TEE YI TONG','IVAN TEE ZHI HAO','JENNIFER TEE JIA HUI','KEVIN TEE JUN YUAN','LAURA TEE XIN LEI','MATTHEW TEE WEN JUN','NATALIE TEE JIA YI'] },
+  { id:'SEC-33', section:'SEC', coach:'WEE KIAT PANG', email:'', students:['AARON PANG JUN HAO','ABIGAIL PANG XIN YI','BRIAN PANG WEI JIE','CLAIRE PANG JIA MIN','DANIEL PANG KAI EN','EVELYN PANG YU ZHE','GAVIN PANG MING XUAN','HANNAH PANG YI TONG','IVAN PANG ZHI HAO','JENNIFER PANG JIA HUI','KEVIN PANG JUN YUAN','LAURA PANG XIN LEI','MATTHEW PANG WEN JUN','NATALIE PANG JIA YI'] }
+];
+
+// ==================== FIREBASE SETUP ====================
+const appId = typeof __app_id !== 'undefined' ? __app_id : 'myleader-real-shah-alam';
+const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : null;
+
+let app, auth, db;
+let user = null;
+let schoolEmail = ''; // Verified @real.edu.my email (from Firebase Auth or portal sign-in)
+let isOwner = false;
+let lock = null;
+let cfg = null;
+
+// App State
+let roster = [], sec = 'PRI', q = '', sel = null, tab = 'overview';
+let A = {d:{}, m:{}}, A0 = '{}', SP = {y:{}, c:{}};
+let rs = null, rn = 1, RD = {}, cur = {}, C0 = '{}';
+let AN = null, OV = null;
+
+// ==================== HELPERS ====================
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const phase = n => (n >= 1 && n <= 6) ? 'TERM 1' : (n >= 7 && n <= 12) ? 'TERM 2' : '';
+const pc = (a, b) => b ? Math.round(a * 100 / b) : null;
+const rc = r => r == null ? '#9ca3af' : r >= 90 ? '#16a34a' : r >= 75 ? '#f59e0b' : '#e11d48';
+const bar = (p, c) => `<div style="background:color-mix(in srgb,${c} 20%,transparent);border-radius:99px;height:14px;overflow:hidden;min-width:90px"><div style="width:${p || 0}%;height:100%;background:${c};border-radius:99px"></div></div>`;
+const tile = (v, l, c) => `<div style="flex:1;min-width:140px;background:${c};color:#fff;border-radius:18px;padding:12px 14px;box-shadow:0 4px 0 rgba(0,0,0,.18)"><div class="hd" style="font-size:28px">${v}</div><div style="font-weight:800;font-size:13px">${l}</div></div>`;
+const opts = (a, v, blank) => (blank ? '<option value=""></option>' : '') + a.map(x => `<option${x === v ? ' selected' : ''}>${esc(x)}</option>`).join('');
+const rid = () => sel.id;
+const dirtyA = () => JSON.stringify(A) !== A0;
+
+function toast(t) {
+  const e = $('#toast');
+  e.textContent = t;
+  e.style.display = 'block';
+  clearTimeout(toast.t);
+  toast.t = setTimeout(() => { e.style.display = 'none'; }, 2800);
+}
+
+function showModal(html) {
+  $('#modalRoot').innerHTML = `<div class="modal-bg" data-a="closebg"><div class="modal">${html}</div></div>`;
+}
+function closeModal() { $('#modalRoot').innerHTML = ''; }
+
+function pubCol(name) { return collection(db, 'artifacts', appId, 'public', 'data', name); }
+function pubDoc(name, id) { return doc(db, 'artifacts', appId, 'public', 'data', name, id); }
+
+// ==================== UI SHELL INIT ====================
+function initShell() {
+  $('#defs').innerHTML = '<defs>' + EL.map((e, i) =>
+    `<pattern id="ht${i}" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><circle cx="4.5" cy="4.5" r="2.7" fill="${e.dk}" opacity=".75"/></pattern>`
+  ).join('') + '</defs>';
+  $('#tabs').innerHTML = EL.map((e, i) => `<button data-a="tab" data-v="${e.k}">${i + 1}. ${e.n}</button>`).join('');
+  $('#car').innerHTML = EL.map((e, i) =>
+    `<div class="sl" data-a="tab" data-v="${e.k}" style="--c1:${e.c1};--c2:${e.c2}">${POS.map((p, j) =>
+      `<svg class="st" viewBox="0 0 100 100" style="${p}"><path d="${SH[(i+j)%4]}" fill="#fff" stroke="#fff" stroke-width="11" stroke-linejoin="round"/><path d="${SH[(i+j)%4]}" fill="${e.c1}"/><path d="${SH[(i+j)%4]}" fill="url(#ht${i})"/></svg>`
+    ).join('')}<h2>${e.n}</h2><p>${e.d}</p><button class="open" data-a="tab" data-v="${e.k}"><b>Open</b></button></div>`
+  ).join('');
+  theme(-1);
+}
+
+function theme(idx) {
+  const H = [350, 25, 48, 150, 175, 205, 260, 300], h = idx < 0 ? 48 : H[idx % 8];
+  const d = matchMedia('(prefers-color-scheme: dark)').matches, r = document.documentElement.style;
+  const c = (o, l) => d ? `hsl(${h + o} 50% ${l - 62}%)` : `hsl(${h + o} 95% ${l}%)`;
+  r.setProperty('--b0', c(0, 94));
+  r.setProperty('--b1', c(40, 84));
+  r.setProperty('--b2', c(-45, 86));
+  r.setProperty('--b3', c(90, 88));
+}
+
+function go(k) {
+  tab = k;
+  if (k === 'analysis') AN = null;
+  if (k === 'overview') OV = null;
+  const i = EL.findIndex(e => e.k === k), e = EL[i], r = document.documentElement.style;
+  r.setProperty('--el', e.c1);
+  r.setProperty('--eld', e.dk);
+  $$('#tabs button').forEach((b, j) => b.classList.toggle('on', j === i));
+  $$('.sl').forEach((s, j) => s.classList.toggle('on', j === i));
+  const s = $$('.sl')[i], car = $('#car');
+  if (s && car) car.scrollTo({ left: s.offsetLeft - (car.clientWidth - s.clientWidth) / 2, behavior: 'smooth' });
+  draw();
+}
+
+// ==================== AUTH & BOOT ====================
+async function boot() {
+  initShell();
+  if (!firebaseConfig) {
+    $('#m').innerHTML = `<div class="card"><h2>Firebase configuration missing</h2><p class="mu">Please run this portal in an environment that provides <code>__firebase_config</code>.</p></div>`;
+    return;
+  }
+  try {
+    app = initializeApp(firebaseConfig);
+    auth = getAuth(app);
+    db = getFirestore(app);
+
+    // Mandatory Rule 3: Auth before any Firestore queries
+    if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+      await signInWithCustomToken(auth, __initial_auth_token);
+    } else {
+      await signInAnonymously(auth);
+    }
+    user = auth.currentUser;
+
+    // Load config
+    const cfgSnap = await getDoc(pubDoc('config', 'main'));
+    cfg = cfgSnap.exists() ? cfgSnap.data() : { owners: [], domains: 'real.edu.my' };
+
+    // Load roster (seed sample if empty)
+    await loadRoster();
+
+    // Check if Firebase Auth already has a @real.edu.my email
+    if (user && user.email && user.email.toLowerCase().endsWith(ALLOWED_DOMAIN)) {
+      completeSignIn(user.email.toLowerCase());
+    } else {
+      renderSignInGate();
+    }
+  } catch (e) {
+    console.error(e);
+    $('#m').innerHTML = `<div class="card"><h2>Connection Error</h2><p>${esc(e.message || e.code)}</p></div>`;
+  }
+}
+
+async function loadRoster() {
+  if (!user) return;
+  const snap = await getDocs(pubCol('roster'));
+  roster = snap.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => a.id < b.id ? -1 : 1);
+  if (roster.length === 0) {
+    // Seed representative sample roster on first run
+    const batch = writeBatch(db);
+    SAMPLE_ROSTER.forEach(item => {
+      batch.set(pubDoc('roster', item.id), item);
+    });
+    await batch.commit();
+    roster = [...SAMPLE_ROSTER];
+  }
+}
+
+function renderSignInGate(errMsg = '') {
+  $('#tabs').style.display = 'none';
+  $('#car').style.display = 'none';
+  $('#signOutBtn').style.display = 'none';
+  $('#who').innerHTML = `<span class="chip" style="border-color:#94a3b8">Not signed in</span>`;
+  $('#m').innerHTML = `
+    <div class="card auth-card">
+      <h2 style="font-size:26px;margin-bottom:4px">Welcome to MYLeader</h2>
+      <div class="badge-domain">School Email Required: *${ALLOWED_DOMAIN}</div>
+      <p class="mu" style="margin-bottom:18px">REAL Schools Shah Alam Campus teachers and programme owners can sign in below using their school email ending in <b>${ALLOWED_DOMAIN}</b>.</p>
+      ${errMsg ? `<div style="background:#ffe4e6;color:#9f1239;border:1.5px solid #fda4af;border-radius:12px;padding:10px;margin-bottom:14px;font-weight:700;font-size:13px">${esc(errMsg)}</div>` : ''}
+      <label style="text-align:left">School Email Address</label>
+      <input id="loginEmail" type="email" placeholder="yourname@real.edu.my" autocomplete="email">
+      <button class="btn" style="width:100%;margin-top:16px;padding:12px" data-a="emailSignIn">Sign In with @real.edu.my</button>
+      <div style="margin:14px 0;color:var(--mu);font-size:12px;font-weight:800">— OR —</div>
+      <button class="btn g" style="width:100%;padding:10px" data-a="googleSignIn">Continue with Google (@real.edu.my)</button>
+      <p class="mu" style="margin-top:16px;font-size:12px">Programme Owner: <code>${OWNER_EMAIL}</code><br>All other <code>@real.edu.my</code> emails are signed in as Coach / Teacher and locked to their own students.</p>
+    </div>
+  `;
+}
+
+async function completeSignIn(email) {
+  const em = email.trim().toLowerCase();
+  if (!em.endsWith(ALLOWED_DOMAIN)) {
+    renderSignInGate(`Sorry, "${em}" is not a valid school email. Please use an address ending in ${ALLOWED_DOMAIN}.`);
+    return;
+  }
+  schoolEmail = em;
+  // Strictly allow ONLY sitihajarnurul@real.edu.my as Owner
+  isOwner = (em === OWNER_EMAIL);
+
+  lock = null;
+  if (!isOwner) {
+    const mine = roster.find(r => (r.email || '').toLowerCase() === em);
+    if (!mine) {
+      $('#tabs').style.display = 'none';
+      $('#car').style.display = 'none';
+      $('#signOutBtn').style.display = 'inline-block';
+      $('#who').innerHTML = `<span class="chip on" style="background:#e11d48;border-color:transparent;color:#fff">✗ Unassigned · ${esc(schoolEmail)}</span>`;
+      $('#m').innerHTML = `
+        <div class="card auth-card">
+          <h2>Email Not Assigned Yet</h2>
+          <p class="mu">Your school email <b>${esc(schoolEmail)}</b> has not been assigned to a coach profile yet.</p>
+          <p class="mu">Please contact the Programme Owner (<b>${OWNER_EMAIL}</b>) to assign your email under <b>2. Coaches → Assign Email</b>.</p>
+          <button class="btn g" style="margin-top:12px" data-a="signout">Sign Out</button>
+        </div>
+      `;
+      return;
+    }
+    lock = mine.id;
+    sec = mine.section;
+  }
+
+  $('#tabs').style.display = 'flex';
+  $('#car').style.display = 'flex';
+  $('#signOutBtn').style.display = 'inline-block';
+
+  // If Owner also has a coach profile assigned to her email, pre-select it while keeping Owner access unlocked
+  const ownerCoachProfile = isOwner ? roster.find(r => (r.email || '').toLowerCase() === em) : null;
+  const roleLabel = isOwner ? (ownerCoachProfile ? '★ Owner & Coach' : '★ Owner') : '✓ Coach';
+  $('#who').innerHTML = `<span class="chip on" style="background:${isOwner ? '#2563eb' : '#16a34a'};border-color:transparent;color:#fff">${roleLabel} · ${esc(schoolEmail)}</span>`;
+
+  if (lock) {
+    await pick(lock);
+  } else {
+    if (ownerCoachProfile) {
+      sel = ownerCoachProfile;
+      sec = ownerCoachProfile.section;
+    }
+    go('overview');
+  }
+}
+
+// ==================== RENDER DISPATCHER ====================
+function draw() {
+  let h = '';
+  if (tab !== 'coaches' && tab !== 'overview') {
+    if (!sel) {
+      h += `<div class="card">Please choose a coach in <b>Coaches</b> first.</div>`;
+      $('#m').innerHTML = h;
+      return;
+    }
+    h += `<div class="card noprint" style="padding:12px 16px"><div class="row"><div><b>${esc(sel.coach)}</b> <span class="mu">· ${sel.section === 'PRI' ? 'Primary' : 'Secondary'} · ${sel.students.length} students ${sel.email ? '· ' + esc(sel.email) : ''}</span></div>${!lock ? `<button class="btn g sm" data-a="tab" data-v="coaches">Change Coach</button>` : ''}</div></div>`;
+  }
+  const views = { coaches: vCoaches, attendance: vAtt, record: vRec, report: vRep, analysis: vAna, overview: vOv };
+  h += views[tab]();
+  $('#m').innerHTML = h;
+}
+
+// ==================== 1. OVERVIEW & OWNER COMPILATION ====================
+async function loadOv() {
+  OV = { loading: 1 };
+  try {
+    const [aSnap, rSnap, sSnap] = await Promise.all([
+      getDocs(pubCol('att')),
+      getDocs(pubCol('rec')),
+      getDocs(pubCol('stu'))
+    ]);
+    OV = {
+      att: Object.fromEntries(aSnap.docs.map(d => [d.id, d.data() || {}])),
+      rec: Object.fromEntries(rSnap.docs.map(d => [d.id, (d.data() || {}).s || {}])),
+      stu: Object.fromEntries(sSnap.docs.map(d => [d.id, d.data() || {}]))
+    };
+  } catch (e) {
+    console.error(e);
+    OV = { att: {}, rec: {}, stu: {} };
+    toast('Could not load all data');
+  }
+  if (tab === 'overview') draw();
+}
+
+function agg(sc) {
+  const cs = roster.filter(r => r.section === sc);
+  const o = {
+    cs: cs.length, n: 0, p: 0, x: 0, rec: 0,
+    ses: Array.from({ length: 13 }, () => ({ p: 0, x: 0, rec: 0 })),
+    cnt: DOM.map(() => 0),
+    lv: DOM.map(() => ({ Beginning: 0, Developing: 0, Mastering: 0, tot: 0 })),
+    rows: []
+  };
+  cs.forEach(c => {
+    const m = (OV.att[c.id] || {}).m || {};
+    let p = 0, x = 0, rc2 = 0;
+    c.students.forEach((s, k) => {
+      o.n++;
+      Object.entries(m[k] || {}).forEach(([n, v]) => {
+        if (!o.ses[n]) return;
+        if (v === 'P') { p++; o.ses[n].p++; }
+        else if (v === 'A') { x++; o.ses[n].x++; }
+      });
+      const r = OV.rec[c.id + '-' + k] || {};
+      const ns = Object.keys(r).map(Number);
+      rc2 += ns.length;
+      ns.forEach(n => {
+        if (o.ses[n]) o.ses[n].rec++;
+        DOM.forEach((d, i) => { if (r[n]['f' + i] === 'Yes') o.cnt[i]++; });
+      });
+      if (ns.length) {
+        const ob = r[Math.max(...ns)];
+        [1, 2, 3].forEach(i => {
+          const di = DOM.indexOf(ob['sk' + i]);
+          if (di < 0) return;
+          o.lv[di].tot++;
+          if (o.lv[di][ob['lv' + i]] !== undefined) o.lv[di][ob['lv' + i]]++;
+        });
+      }
+    });
+    o.p += p; o.x += x; o.rec += rc2;
+    o.rows.push({ c: c.coach, id: c.id, email: c.email || '', n: c.students.length, p, x, rec: rc2 });
+  });
+  return o;
+}
+
+function vOv() {
+  if (!OV || OV.loading) {
+    if (!OV) loadOv();
+    return `<div class="card">Loading overall analysis…</div>`;
+  }
+  const P = agg('PRI'), Q = agg('SEC'), CP = '#f97316', CQ = '#7c5cff';
+  const LC = { Beginning: '#ff9f43', Developing: '#14b8a6', Mastering: '#7c5cff' };
+  const seg = (c, w) => w ? `<div style="width:${w}%;background:${c}"></div>` : '';
+  const rt = o => pc(o.p, o.p + o.x), pr = o => pc(o.rec, o.n * 12);
+  const pct = r => r == null ? '<span class="mu">No data</span>' : bar(r, rc(r)) + '<b>' + r + '%</b>';
+  const tiles = (o, t, c) => `<h3 style="color:${c}">${t}</h3><div class="row" style="margin-bottom:10px">${tile(o.cs, 'Coaches', c)}${tile(o.n, 'Students', c)}${tile(rt(o) == null ? '–' : rt(o) + '%', 'Avg Attendance', c)}${tile(o.rec, 'Records (' + (pr(o) || 0) + '% of 12)', c)}</div>`;
+  const ctab = (o, t) => `<details style="margin-top:10px"><summary class="hd" style="cursor:pointer;font-size:16px">${t} coaches (${o.cs})</summary><div class="sc" style="margin-top:8px"><table><tr><th>Coach</th><th>Email</th><th>Students</th><th>Attendance</th><th>Records</th></tr>${o.rows.map(z => `<tr><td>${esc(z.c)}</td><td class="mu">${esc(z.email || '—')}</td><td>${z.n}</td><td style="min-width:150px">${pct(pc(z.p, z.p + z.x))}</td><td style="min-width:140px">${bar(pc(z.rec, z.n * 12), '#7c5cff')}${z.rec} / ${z.n * 12}</td></tr>`).join('')}</table></div></details>`;
+  const mx = Math.max(1, ...P.cnt, ...Q.cnt);
+  const mix = o => o.tot ? `<div style="display:flex;height:14px;border-radius:99px;overflow:hidden">${seg(LC.Beginning, pc(o.Beginning, o.tot))}${seg(LC.Developing, pc(o.Developing, o.tot))}${seg(LC.Mastering, pc(o.Mastering, o.tot))}</div><span class="mu">${o.Beginning} / ${o.Developing} / ${o.Mastering}</span>` : '<span class="mu">No data</span>';
+
+  const ownerPanel = isOwner ? `
+    <div class="card" style="border-color:#2563eb;background:color-mix(in srgb,#2563eb 10%,var(--card))">
+      <h2>Owner Compilation & Export Center</h2>
+      <p class="mu">Compile all submitted data across Primary & Secondary coaches into downloadable Excel/CSV spreadsheets or editable HTML Parent Progress Reports.</p>
+      <div class="row" style="margin-top:12px">
+        <button class="btn ok" data-a="expAtt">Export ALL Attendance (Excel)</button>
+        <button class="btn" data-a="expRec">Export ALL Coaching Records (Excel)</button>
+        <button class="btn warn" data-a="expAllRep">Export ALL Editable Parent Reports (.html)</button>
+      </div>
+    </div>` : '';
+
+  return ownerPanel + `
+    <div class="card">
+      <h2>Overall Analysis</h2>
+      <p class="mu">Live compilation of all coaches and students using saved Firestore attendance and coaching records.</p>
+      ${tiles(P, 'Primary', CP)}
+      ${tiles(Q, 'Secondary', CQ)}
+    </div>
+    <div class="card">
+      <h2>Attendance & Records by Session</h2>
+      <div class="sc"><table><tr><th>Session</th><th>Primary Attendance</th><th>Secondary Attendance</th><th>Primary Records</th><th>Secondary Records</th></tr>
+      ${Array.from({ length: 12 }, (_, i) => i + 1).map(n => {
+        const a = P.ses[n], b = Q.ses[n];
+        return `<tr><td>Session ${n} <span class="mu">${phase(n)}</span></td><td style="min-width:140px">${pct(pc(a.p, a.p + a.x))}</td><td style="min-width:140px">${pct(pc(b.p, b.p + b.x))}</td><td style="min-width:120px">${bar(pc(a.rec, P.n), CP)}${a.rec}</td><td style="min-width:120px">${bar(pc(b.rec, Q.n), CQ)}${b.rec}</td></tr>`;
+      }).join('')}
+      </table></div>
+    </div>
+    <div class="card">
+      <h2>Leadership Skills: Primary vs Secondary</h2>
+      <p>${Object.keys(LC).map(k => `<span class="chip on" style="background:${LC[k]};border-color:${LC[k]};color:#fff">${k}</span>`).join(' ')} <span class="mu">Beginning / Developing / Mastering counts (latest record per student).</span></p>
+      <div class="sc"><table><tr><th>Leadership Skill</th><th>Primary Chosen</th><th>Secondary Chosen</th><th>Primary Level Mix</th><th>Secondary Level Mix</th></tr>
+      ${DOM.map((d, i) => `<tr><td>${d}</td><td style="min-width:130px">${bar(Math.round(P.cnt[i] * 100 / mx), CP)}<b>${P.cnt[i]}</b></td><td style="min-width:130px">${bar(Math.round(Q.cnt[i] * 100 / mx), CQ)}<b>${Q.cnt[i]}</b></td><td style="min-width:160px">${mix(P.lv[i])}</td><td style="min-width:160px">${mix(Q.lv[i])}</td></tr>`).join('')}
+      </table></div>
+    </div>
+    <div class="card"><h2>Coach Directory Summary</h2>${ctab(P, 'Primary')}${ctab(Q, 'Secondary')}</div>
+  `;
+}
+
+// ==================== 2. COACHES & EXCEL IMPORTER ====================
+function vCoaches() {
+  const priCount = roster.filter(r => r.section === 'PRI').length;
+  const secCount = roster.filter(r => r.section === 'SEC').length;
+  const l = roster.filter(r => r.section === sec && r.coach.toLowerCase().includes(q.toLowerCase()));
+  return `
+    <div class="card">
+      <div class="row noprint" style="margin-bottom:10px">
+        <div class="row noflex" style="gap:6px">
+          <button class="tb${sec === 'PRI' ? ' on' : ''}" data-a="sec" data-v="PRI">Primary (${priCount})</button>
+          <button class="tb${sec === 'SEC' ? ' on' : ''}" data-a="sec" data-v="SEC">Secondary (${secCount})</button>
+        </div>
+        <input id="q" placeholder="Search coach name…" value="${esc(q)}">
+        ${isOwner ? `<button class="btn ok sm" data-a="openImport">Import Excel Roster</button>` : ''}
+      </div>
+      <p class="mu">Select your name to open your assigned students, attendance, coaching records, and parent progress reports.</p>
+      <div class="grid">
+        ${l.map(r => `
+          <div style="display:flex;flex-direction:column;gap:4px">
+            <button class="coach" style="width:100%" data-a="coach" data-v="${esc(r.id)}"${lock && lock !== r.id ? ' disabled title="You can only open your own name"' : ''}>
+              ${esc(r.coach)}
+              <small>${r.students.length} students ${r.email ? '· ' + esc(r.email) : '· no email assigned'}</small>
+            </button>
+            ${isOwner ? `<button class="btn g sm" style="align-self:flex-start;font-size:11px;padding:2px 8px" data-a="editEmail" data-v="${esc(r.id)}">Assign Email</button>` : ''}
+          </div>
+        `).join('') || '<span class="mu">No coach found.</span>'}
+      </div>
+    </div>
+  `;
+}
+
+async function pick(id) {
+  sel = roster.find(r => r.id === id);
+  if (!sel) return;
+  try {
+    const [aSnap, sSnap] = await Promise.all([getDoc(pubDoc('att', id)), getDoc(pubDoc('stu', id))]);
+    A = aSnap.exists() ? aSnap.data() : {};
+    A.d = A.d || {}; A.m = A.m || {};
+    A0 = JSON.stringify(A);
+    SP = sSnap.exists() ? sSnap.data() : {};
+    SP.y = SP.y || {}; SP.c = SP.c || {};
+  } catch (e) {
+    console.error(e);
+    toast('Could not load saved data');
+    A = { d: {}, m: {} }; A0 = JSON.stringify(A);
+  }
+  rs = null; RD = {}; openRec.k = '';
+  theme(roster.indexOf(sel));
+  go('attendance');
+}
+
+// ==================== 3. ATTENDANCE ====================
+function vAtt() {
+  const n = Array.from({ length: 12 }, (_, i) => i + 1);
+  return `
+    <div class="card">
+      <h2>Attendance (Sessions 1–12)</h2>
+      <p class="mu">Choose the date for each session (2027), then tap a box to toggle <b class="P">P</b> (Present), <b class="A">A</b> (Absent), or blank.</p>
+      <div class="row noprint" style="margin-bottom:12px">
+        <button class="btn" data-a="asave"${dirtyA() ? '' : ' disabled'}>Save Attendance</button>
+        <button class="btn g" data-a="aundo"${dirtyA() ? '' : ' disabled'}>Undo</button>
+        <span class="mu" style="flex:none;font-weight:800;color:${dirtyA() ? '#e11d48' : '#16a34a'}">${dirtyA() ? '● Unsaved changes' : '✓ All changes saved'}</span>
+      </div>
+      <div class="sc">
+        <table>
+          <tr><th>Student</th>${n.map(i => `<th>Session ${i}<br><span class="mu">${phase(i)}</span></th>`).join('')}<th>Present</th></tr>
+          <tr><td><b>Session Date</b></td>${n.map(i => `<td><input type="date" min="2027-01-01" max="2027-12-31" data-a="adate" data-s="${i}" value="${esc(A.d[i] || '')}"></td>`).join('')}<td></td></tr>
+          ${sel.students.map((s, k) => {
+            const m = A.m[k] || {};
+            return `<tr><td>${k + 1}. ${esc(s)}</td>${n.map(i => `<td><button class="cellbtn ${m[i] || ''}" data-a="cell" data-i="${k}" data-s="${i}">${m[i] || '·'}</button></td>`).join('')}<td><b>${Object.values(m).filter(v => v === 'P').length}</b></td></tr>`;
+          }).join('')}
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+async function saveAtt() {
+  try {
+    await setDoc(pubDoc('att', rid()), { ...A, by: schoolEmail, at: new Date().toISOString() });
+    A0 = JSON.stringify(A);
+    toast('Attendance saved to cloud');
+    draw();
+  } catch (e) {
+    console.error(e);
+    toast('Save failed: ' + (e.message || e.code));
+  }
+}
+
+// ==================== 4. COACHING RECORD ====================
+function stuSel() {
+  return `<div class="row noprint"><div><label>Student</label><select data-a="stu"><option value="">Select a student…</option>${sel.students.map((s, k) => `<option value="${k}"${rs === k ? ' selected' : ''}>${k + 1}. ${esc(s)}</option>`).join('')}</select></div></div>`;
+}
+function chips() {
+  const s = RD || {};
+  return `<div class="chips noprint">${Array.from({ length: 12 }, (_, i) => i + 1).map(i => `<button class="chip${rn === i ? ' on' : ''}${s[i] ? ' sv' : ''}" data-a="sess" data-v="${i}">Session ${i}</button>`).join('')}</div>`;
+}
+
+async function openRec(k, n) {
+  rs = k; rn = n || rn;
+  if (k === null || k === '') { rs = null; draw(); return; }
+  try {
+    if (openRec.k !== rid() + '-' + k) {
+      const snap = await getDoc(pubDoc('rec', rid() + '-' + k));
+      RD = snap.exists() ? (snap.data().s || {}) : {};
+      openRec.k = rid() + '-' + k;
+    }
+  } catch (e) {
+    console.error(e);
+    toast('Could not load coaching record');
+  }
+  cur = JSON.parse(JSON.stringify(RD[rn] || {}));
+  if (!cur.date && A.d[rn]) cur.date = A.d[rn];
+  C0 = JSON.stringify(cur);
+  draw();
+}
+
+const F = (k, l, t, o) => `<div><label>${l}</label>${t === 'a' ? `<textarea data-k="${k}">${esc(cur[k])}</textarea>` : t === 's' ? `<select data-k="${k}">${opts(o, cur[k], 1)}</select>` : `<input data-k="${k}" type="${t || 'text'}" value="${esc(cur[k])}">`}</div>`;
+
+function vRec() {
+  let h = `<div class="card">${stuSel()}`;
+  if (rs === null) return h + `</div>`;
+  h += `${chips()}</div>`;
+  const dirty = JSON.stringify(cur) !== C0;
+  h += `
+    <div class="card">
+      <h2>${esc(sel.students[rs])} — Session ${rn} <span class="mu">${phase(rn)}</span></h2>
+      <p class="mu">Year group: <b>${esc(SP.y[rs] || 'not set')}</b> · Class: <b>${esc(SP.c[rs] || 'not set')}</b> (set in Parents Report tab)</p>
+      <div class="row noprint" style="margin-bottom:10px">
+        <button class="btn" data-a="rsave"${dirty ? '' : ' disabled'}>Save Session ${rn}</button>
+        <button class="btn g" data-a="rundo"${dirty ? '' : ' disabled'}>Undo</button>
+        <span class="mu" style="flex:none;font-weight:800;color:${dirty ? '#e11d48' : '#16a34a'}">${dirty ? '● Unsaved changes' : RD[rn] ? '✓ Saved' : 'Not recorded yet'}</span>
+      </div>
+      <div class="two">${F('date', 'Date of coaching session', 'date')}</div>
+      <h3>Leadership Focus Areas</h3>
+      <div class="dm">${DOM.map((d, i) => `<label><input type="checkbox" data-k="f${i}"${cur['f' + i] === 'Yes' ? ' checked' : ''}>${d}</label>`).join('')}</div>
+      <h3>Current Development Level</h3>
+      ${[1, 2, 3].map(i => `<div class="two" style="grid-template-columns:1fr 1fr 2fr">${F('sk' + i, 'Focus skill ' + i, 's', DOM)}${F('lv' + i, 'Current level', 's', LV)}${F('pr' + i, 'Progress observed (optional)')}</div>`).join('')}
+      <h3>Coaching Discussion Summary</h3>
+      ${F('str', 'Leadership strengths demonstrated', 'a')}
+      ${F('grow', 'Areas for growth or development', 'a')}
+      ${F('ex', 'Leadership examples discussed', 'a')}
+      <h3>Student Reflection</h3>
+      ${F('r1', 'What leadership strengths are you most proud of recently?', 'a')}
+      ${F('r2', 'What challenge have you faced and how did you respond?', 'a')}
+      ${F('r3', 'Which leadership domain are you currently developing most?', 'a')}
+      ${F('r4', 'What would you like to improve next?', 'a')}
+      <h3>Agreed Leadership Targets</h3>
+      ${[1, 2, 3].map(i => `<div class="two">${F('g' + i, 'Leadership goal ' + i)}${F('a' + i, 'Action steps ' + i)}</div>`).join('')}
+      <h3>Portfolio & Evidence Tracking</h3>
+      ${EV.map((e, i) => `<div class="two" style="grid-template-columns:1.2fr 1fr 1.5fr"><div><label>Evidence type</label><div style="padding:8px 0;font-weight:700">${e}</div></div>${F('es' + i, 'Uploaded / completed', 's', ST)}${F('er' + i, 'Evidence reference (optional)')}</div>`).join('')}
+      <h3>Awards & Accreditation Progress</h3>
+      ${AW.map((a, i) => F('aw' + i, a, 'a')).join('')}
+      <h3>Parent Communication</h3>
+      ${F('sup', 'Suggested support at home', 'a')}
+      <div class="row noprint" style="margin-top:16px">
+        <button class="btn" data-a="rsave"${dirty ? '' : ' disabled'}>Save Session ${rn}</button>
+        <button class="btn g" data-a="rundo"${dirty ? '' : ' disabled'}>Undo</button>
+      </div>
+    </div>
+  `;
+  return h;
+}
+
+async function saveRec() {
+  try {
+    const ref = pubDoc('rec', rid() + '-' + rs);
+    const snap = await getDoc(ref);
+    const s = snap.exists() ? (snap.data().s || {}) : {};
+    s[rn] = { ...cur, by: schoolEmail, at: new Date().toISOString() };
+    await setDoc(ref, { s });
+    RD = s;
+    cur = JSON.parse(JSON.stringify(s[rn]));
+    C0 = JSON.stringify(cur);
+    toast('Session ' + rn + ' saved');
+    draw();
+  } catch (e) {
+    console.error(e);
+    toast('Save failed: ' + (e.message || e.code));
+  }
+}
+
+// ==================== 5. PARENTS REPORT ====================
+function buildReportHtml(coachObj, stuName, y, c, n, r) {
+  const yes = DOM.filter((d, i) => r['f' + i] === 'Yes').join(', ');
+  const sk = [1, 2, 3].filter(i => r['sk' + i]);
+  const gl = [1, 2, 3].filter(i => r['g' + i] || r['a' + i]);
+  const rows = a => a.map(x => `<tr>${x.map(v => `<td>${esc(v || '')}</td>`).join('')}</tr>`).join('');
+  const P = (l, v) => v ? `<p><b>${l ? l + '<br>' : ''}</b>${esc(v).replace(/\n/g, '<br>')}</p>` : '';
+  return `
+    <div class="rep" style="page-break-after:always">
+      <h2>${coachObj.section === 'PRI' ? 'Primary ' : 'Secondary '}MYLeader Leadership Progress Report</h2>
+      <div class="mu">REAL Schools Shah Alam Campus · XCL Education Malaysia</div>
+      <table style="margin:14px 0">
+        <tr><th>Leadership Coach</th><td>${esc(coachObj.coach)}</td><th>Student Name</th><td>${esc(stuName)}</td></tr>
+        <tr><th>Year Group</th><td>${esc(y)}</td><th>Class</th><td>${esc(c)}</td></tr>
+        <tr><th>Date of Session</th><td>${esc(r.date || '')}</td><th>Session / Phase</th><td>Session ${n} · ${phase(n)}</td></tr>
+      </table>
+      <h3>Strengths & Development Focus</h3>
+      ${P('Leadership strengths observed', r.str)}
+      ${P('Current leadership focus', yes)}
+      ${P('Area to develop', r.grow)}
+      <h3>Progress in Leadership Domains</h3>
+      <table><tr><th>Leadership Domain</th><th>Current Level</th><th>Progress Observed</th></tr>${rows(sk.map(i => [r['sk' + i], r['lv' + i], r['pr' + i]])) || '<tr><td colspan="3" class="mu">Not recorded</td></tr>'}</table>
+      <h3>Agreed Next Steps</h3>
+      <table><tr><th>Leadership Goal</th><th>Action Steps</th></tr>${rows(gl.map(i => [r['g' + i], r['a' + i]])) || '<tr><td colspan="2" class="mu">Not recorded</td></tr>'}</table>
+      <h3>Awards & Recognition</h3>
+      ${AW.map((a, i) => P(a, r['aw' + i])).join('') || '<p class="mu">None recorded</p>'}
+      <h3>Support at Home</h3>
+      ${P('', r.sup) || '<p class="mu">None recorded</p>'}
+      <h3>Leadership Examples & Student Reflections</h3>
+      ${P('Leadership examples discussed', r.ex)}
+      ${P('Strengths the student is proud of', r.r1)}
+      ${P('Challenge and response', r.r2)}
+      ${P('Domain the student is developing', r.r3)}
+      ${P('What the student wants to improve', r.r4)}
+      <h3>Portfolio & Evidence</h3>
+      <table><tr><th>Evidence Type</th><th>Status</th><th>Evidence Reference</th></tr>${rows(EV.map((e, i) => [e, r['es' + i], r['er' + i]]))}</table>
+    </div>
+  `;
+}
+
+function vRep() {
+  let h = `<div class="card noprint">${stuSel()}`;
+  if (rs === null) return h + `</div>`;
+  const y = SP.y[rs] || '', c = SP.c[rs] || '', r = RD[rn] || {};
+  h += `
+    <div class="row" style="margin-top:8px">
+      <div><label>Year Group (Level)</label><select id="py">${opts(YR[sel.section], y, 1)}</select></div>
+      <div><label>Class</label><select id="pc">${opts(CL[sel.section], c, 1)}</select></div>
+      <button class="btn" style="align-self:flex-end" data-a="psave">Save Class & Level</button>
+    </div>
+    ${chips()}
+    <div class="row" style="margin-top:10px">
+      <button class="btn ok sm" data-a="printRep">Print / Save PDF</button>
+      <button class="btn g sm" data-a="dlOneRep">Export Editable HTML/Doc</button>
+    </div>
+  </div>`;
+  if (!RD[rn]) return h + `<div class="card">No coaching record has been saved for <b>Session ${rn}</b> yet. Go to <b>Coaching Record</b> to add one.</div>`;
+  return h + buildReportHtml(sel, sel.students[rs], y, c, rn, r);
+}
+
+// ==================== 6. ANALYSIS ====================
+async function loadAna() {
+  const id = rid();
+  AN = { rid: id, loading: true };
+  try {
+    const r = await Promise.all(sel.students.map((s, k) => getDoc(pubDoc('rec', id + '-' + k))));
+    if (!sel || rid() !== id) return;
+    AN = { rid: id, recs: r.map(d => d.exists() ? (d.data().s || {}) : {}) };
+  } catch (e) {
+    console.error(e);
+    AN = { rid: id, recs: sel.students.map(() => ({})) };
+    toast('Could not load all records');
+  }
+  if (tab === 'analysis') draw();
+}
+
+function vAna() {
+  if (!AN || AN.rid !== rid() || AN.loading) {
+    if (!AN || AN.rid !== rid()) loadAna();
+    return `<div class="card">Loading analysis…</div>`;
+  }
+  const S = sel.students, N = S.length, a = JSON.parse(A0 || '{}'), M = a.m || {}, D = a.d || {}, R = AN.recs;
+  const ses = Array.from({ length: 12 }, (_, i) => i + 1);
+  const sc = ses.map(n => {
+    let p = 0, x = 0;
+    S.forEach((_, k) => { const v = (M[k] || {})[n]; if (v === 'P') p++; if (v === 'A') x++; });
+    return { n, p, x, rec: R.filter(r => r[n]).length };
+  });
+  const ps = S.map((s, k) => {
+    const m = Object.values(M[k] || {});
+    return { s, p: m.filter(v => v === 'P').length, x: m.filter(v => v === 'A').length, r: Object.keys(R[k]).length };
+  });
+  const tp = ps.reduce((t, z) => t + z.p, 0), tx = ps.reduce((t, z) => t + z.x, 0);
+  const held = sc.filter(z => z.p + z.x).length, recs = ps.reduce((t, z) => t + z.r, 0);
+  const low = ps.filter(z => z.p + z.x && pc(z.p, z.p + z.x) < 75);
+  const cnt = DOM.map((d, i) => R.reduce((t, r) => t + Object.values(r).filter(o => o['f' + i] === 'Yes').length, 0));
+  const mx = Math.max(1, ...cnt);
+  const LC = { Beginning: '#ff9f43', Developing: '#14b8a6', Mastering: '#7c5cff' };
+  const lv = DOM.map(() => ({ Beginning: 0, Developing: 0, Mastering: 0, tot: 0 }));
+  R.forEach(r => {
+    const ns = Object.keys(r).map(Number); if (!ns.length) return;
+    const o = r[Math.max(...ns)];
+    [1, 2, 3].forEach(i => {
+      const di = DOM.indexOf(o['sk' + i]); if (di < 0) return;
+      lv[di].tot++;
+      if (lv[di][o['lv' + i]] !== undefined) lv[di][o['lv' + i]]++;
+    });
+  });
+  const seg = (c, w) => w ? `<div style="width:${w}%;background:${c}"></div>` : '';
+  return `
+    <div class="card">
+      <h2>Attendance Analysis</h2>
+      <div class="row" style="margin-bottom:12px">
+        ${tile(N, 'Students', '#ff5a5f')}
+        ${tile(held + ' / 12', 'Sessions Marked', '#0d9488')}
+        ${tile(pc(tp, tp + tx) == null ? '–' : pc(tp, tp + tx) + '%', 'Avg Attendance', '#7c5cff')}
+        ${tile(recs, 'Records Saved', '#d97706')}
+      </div>
+      <div class="sc"><table><tr><th>Session</th><th>Date</th><th>Present</th><th>Absent</th><th>Attendance</th><th>Records</th></tr>
+      ${sc.map(z => {
+        const r = pc(z.p, z.p + z.x);
+        return `<tr><td>Session ${z.n} <span class="mu">${phase(z.n)}</span></td><td>${esc(D[z.n] || '–')}</td><td>${z.p}</td><td>${z.x}</td><td style="min-width:140px">${r == null ? '<span class="mu">No data</span>' : bar(r, rc(r)) + '<b>' + r + '%</b>'}</td><td style="min-width:120px">${bar(pc(z.rec, N), '#7c5cff')}${z.rec} / ${N}</td></tr>`;
+      }).join('')}
+      </table></div>
+      <h3>Students Below 75% Attendance</h3>
+      ${low.length ? low.map(z => `<span class="chip" style="border-color:#e11d48;background:color-mix(in srgb,#e11d48 14%,var(--card))">${esc(z.s)} · ${pc(z.p, z.p + z.x)}%</span>`).join(' ') : '<p class="mu">No student is below 75% attendance.</p>'}
+    </div>
+    <div class="card">
+      <h2>Leadership Skill Focus Analysis</h2>
+      <div class="sc"><table><tr><th>Leadership Skill</th><th>Times Chosen</th></tr>
+      ${DOM.map((d, i) => `<tr><td>${d}</td><td style="min-width:200px">${bar(Math.round(cnt[i] * 100 / mx), ['#ff5a5f','#ff9f43','#f5b301','#22c55e','#14b8a6','#0ea5e9','#7c5cff','#d946ef','#ec4899','#f97316'][i])}<b>${cnt[i]}</b></td></tr>`).join('')}
+      </table></div>
+      <h3>Development Level Mix (Latest Record per Student)</h3>
+      <div class="sc"><table><tr><th>Leadership Skill</th><th>Students</th><th>Beginning</th><th>Developing</th><th>Mastering</th><th>Mix</th></tr>
+      ${DOM.map((d, i) => {
+        const o = lv[i], t = o.tot;
+        return `<tr><td>${d}</td><td>${t}</td><td>${o.Beginning}</td><td>${o.Developing}</td><td>${o.Mastering}</td><td style="min-width:160px">${t ? `<div style="display:flex;height:14px;border-radius:99px;overflow:hidden">${seg(LC.Beginning, pc(o.Beginning, t))}${seg(LC.Developing, pc(o.Developing, t))}${seg(LC.Mastering, pc(o.Mastering, t))}</div>` : '<span class="mu">No data</span>'}</td></tr>`;
+      }).join('')}
+      </table></div>
+    </div>
+  `;
+}
+
+// ==================== EXPORT & EXCEL IMPORT HELPERS ====================
+function downloadFile(filename, content, mime) {
+  const blob = new Blob([content], { type: mime });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = filename;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+}
+
+function exportAllAttendance() {
+  if (!OV || OV.loading) return toast('Data still loading…');
+  const rows = [];
+  roster.forEach(c => {
+    const att = OV.att[c.id] || { d: {}, m: {} };
+    c.students.forEach((stu, k) => {
+      const m = att.m[k] || {};
+      const row = { Section: c.section, Coach: c.coach, Email: c.email || '', Student: stu };
+      let pres = 0;
+      for (let i = 1; i <= 12; i++) {
+        row[`S${i}_Date`] = att.d[i] || '';
+        row[`S${i}`] = m[i] || '';
+        if (m[i] === 'P') pres++;
+      }
+      row.Total_Present = pres;
+      rows.push(row);
+    });
+  });
+  const ws = XLSX.utils.json_to_sheet(rows);
+  const wb = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb, ws, 'All Attendance');
+  XLSX.writeFile(wb, 'MYLeader_All_Attendance.xlsx');
+  toast('Exported MYLeader_All_Attendance.xlsx');
+}
+
+function exportAllRecords() {
+  if (!OV || OV.loading) return toast('Data still loading…');
+  const rows = [];
+  roster.forEach(c => {
+    const sp = OV.stu[c.id] || { y: {}, c: {} };
+    c.students.forEach((stu, k) => {
+      const recObj = OV.rec[c.id + '-' + k] || {};
+      Object.entries(recObj).forEach(([sn, r]) => {
+        const row = {
+          'Section': c.section,
+          'Leadership Coach': c.coach,
+          'Coach Email': c.email || '',
+          'Student Name': stu,
+          'Year Group': sp.y[k] || '',
+          'Class': sp.c[k] || '',
+          'Session': Number(sn),
+          'Phase / Term': phase(Number(sn)),
+          'Date of Session': r.date || ''
+        };
+        // 10 Leadership Focus Areas (Columns 10–19)
+        DOM.forEach((d, i) => { row[`Focus: ${d}`] = r['f' + i] === 'Yes' ? 'Yes' : 'No'; });
+        // 3 Focus Skills, Levels & Progress (Columns 20–28)
+        [1, 2, 3].forEach(i => {
+          row[`Focus Skill ${i}`] = r['sk' + i] || '';
+          row[`Current Level ${i}`] = r['lv' + i] || '';
+          row[`Progress Observed ${i}`] = r['pr' + i] || '';
+        });
+        // Discussion Summary (Columns 29–31)
+        row['Leadership Strengths Demonstrated'] = r.str || '';
+        row['Areas for Growth / Development'] = r.grow || '';
+        row['Leadership Examples Discussed'] = r.ex || '';
+        // 4 Student Reflection Prompts (Columns 32–35)
+        row['Reflection 1: Proud Strengths'] = r.r1 || '';
+        row['Reflection 2: Challenge & Response'] = r.r2 || '';
+        row['Reflection 3: Developing Domain'] = r.r3 || '';
+        row['Reflection 4: Next Improvement'] = r.r4 || '';
+        // 3 Agreed Leadership Targets (Columns 36–41)
+        [1, 2, 3].forEach(i => {
+          row[`Leadership Goal ${i}`] = r['g' + i] || '';
+          row[`Action Steps ${i}`] = r['a' + i] || '';
+        });
+        // 7 Portfolio & Evidence Items (Columns 42–55)
+        EV.forEach((e, i) => {
+          row[`Evidence Status: ${e}`] = r['es' + i] || '';
+          row[`Evidence Ref: ${e}`] = r['er' + i] || '';
+        });
+        // 5 Awards & Accreditation Progress (Columns 56–60)
+        AW.forEach((a, i) => { row[a] = r['aw' + i] || ''; });
+        // Parent Communication & Metadata
+        row['Suggested Support at Home'] = r.sup || '';
+        row['Last Saved By'] = r.by || '';
+        row['Last Saved At'] = r.at || '';
+        rows.push(row);
+      });
+    });
+  });
+  if (!rows.length) return toast('No coaching records saved yet.');
+  const ws = XLSX.utils.json_to_sheet(rows);
+  const wb = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb, ws, 'Data');
+  XLSX.writeFile(wb, 'MYLeader_All_Coaching_Records.xlsx');
+  toast(`Exported ${rows.length} record(s) to Data sheet`);
+}
+
+function exportAllReportsHtml() {
+  if (!OV || OV.loading) return toast('Data still loading…');
+  let sections = '';
+  let count = 0;
+  roster.forEach(c => {
+    const sp = OV.stu[c.id] || { y: {}, c: {} };
+    c.students.forEach((stu, k) => {
+      const recObj = OV.rec[c.id + '-' + k] || {};
+      const ns = Object.keys(recObj).map(Number).sort((a, b) => a - b);
+      ns.forEach(n => {
+        sections += buildReportHtml(c, stu, sp.y[k] || '', sp.c[k] || '', n, recObj[n]);
+        count++;
+      });
+    });
+  });
+  if (!count) return toast('No saved reports to export yet.');
+  const html = `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>MYLeader Compiled Editable Parent Progress Reports</title>
+<style>
+  body { font-family: Arial, sans-serif; color: #111; margin: 24px; background: #fff; }
+  .rep { border: 1px solid #cbd5e1; border-radius: 8px; padding: 24px; margin-bottom: 24px; page-break-after: always; }
+  h2, h3 { color: #1e3a8a; }
+  h3 { border-bottom: 2px solid #cbd5e1; padding-bottom: 4px; }
+  table { border-collapse: collapse; width: 100%; margin: 10px 0; font-size: 13px; }
+  th, td { border: 1px solid #cbd5e1; padding: 6px 8px; text-align: left; }
+  th { background: #e7e9ff; }
+  @media print { .rep { border: 0; padding: 0; } .noprint { display: none; } }
+</style>
+</head>
+<body>
+  <div class="noprint" style="background:#eef2ff;border:1px solid #c7d2fe;padding:12px 16px;border-radius:8px;margin-bottom:20px;font-size:13px">
+    <b>Editable Compiled Reports (${count} report${count === 1 ? '' : 's'}):</b> Click anywhere inside the reports below to edit text directly before printing or saving as PDF (Ctrl/Cmd + P).
+  </div>
+  <div contenteditable="true">${sections}</div>
+</body>
+</html>`;
+  downloadFile('MYLeader_ALL_Editable_Parent_Reports.html', html, 'text/html');
+  toast(`Exported ${count} editable report(s)`);
+}
+
+let pendingImport = null;
+
+let lastWb = null;
+
+async function parseExcelForPreview(file, forcedSheetName = null) {
+  if (!file && !lastWb) return;
+  try {
+    if (file && !forcedSheetName) {
+      const data = await file.arrayBuffer();
+      lastWb = XLSX.read(data);
+    }
+    const wb = lastWb;
+    if (!wb) return;
+
+    // Populate sheet selector dropdown so the user can pick any tab
+    const sheetSel = $('#impSheet');
+    if (sheetSel) {
+      sheetSel.innerHTML = wb.SheetNames.map(n => `<option value="${esc(n)}">${esc(n)}</option>`).join('');
+    }
+
+    // Choose sheet: forced by user, or smart auto-detect (skipping "Summary", "Overview", etc.)
+    let sheetName = forcedSheetName;
+    if (!sheetName) {
+      const skipRe = /^(summary|overview|dashboard|instructions?|notes?|cover|index)$/i;
+      const preferRe = /(roster|assignment|student|coach|data|list|master|primary|secondary)/i;
+      const candidates = wb.SheetNames.filter(n => !skipRe.test(n.trim()));
+      sheetName = candidates.find(n => n.trim().toLowerCase() === 'coach roster')
+        || candidates.find(n => preferRe.test(n))
+        || candidates[0]
+        || wb.SheetNames[0];
+    }
+    if (sheetSel) {
+      sheetSel.value = sheetName;
+      sheetSel.style.display = wb.SheetNames.length > 1 ? 'block' : 'none';
+      const lbl = $('#impSheetLbl');
+      if (lbl) lbl.style.display = wb.SheetNames.length > 1 ? 'block' : 'none';
+    }
+
+    const ws = wb.Sheets[sheetName];
+    const rows = XLSX.utils.sheet_to_json(ws, { header: 1, defval: '' });
+
+    // Auto-detect section from filename (only on fresh file upload)
+    if (file && !forcedSheetName) {
+      const fn = file.name.toUpperCase();
+      let detectedSec = $('#impSec').value;
+      if (fn.includes('RSSA') || fn.includes('PRI') || fn.includes('PRIMARY')) detectedSec = 'PRI';
+      else if (fn.includes('SEC') || fn.includes('SECONDARY')) detectedSec = 'SEC';
+      $('#impSec').value = detectedSec;
+    }
+    const detectedSec = $('#impSec').value;
+
+    // Column mappings (0-indexed):
+    // Primary (RSSA_Student_Coach_Assignments.xlsx): Student = Col A (0), Coach = Col D (3), Email = Col E (4)
+    // Secondary (SECONDARY- MYLEADER.xlsx):          Student = Col A (0), Coach = Col C (2), Email = Col D (3)
+    const stuCol = 0;
+    const coachCol = detectedSec === 'PRI' ? 3 : 2;
+    const emailCol = detectedSec === 'PRI' ? 4 : 3;
+
+    const map = {};
+    const emailMap = {};
+    let totalStudents = 0;
+    for (let r = 0; r < rows.length; r++) {
+      const row = rows[r] || [];
+      const student = String(row[stuCol] ?? '').trim();
+      const coach = String(row[coachCol] ?? '').trim();
+      const email = String(row[emailCol] ?? '').trim().toLowerCase();
+      if (!coach || !student) continue;
+      if (coach.toLowerCase() === 'nan' || student.toLowerCase() === 'nan') continue;
+      // Skip pure numeric rows (e.g. summary counts)
+      if (/^\d+(\.\d+)?$/.test(coach) || /^\d+(\.\d+)?$/.test(student)) continue;
+      // Skip header rows (including generic Excel table headers like Column1, Column4)
+      if (/^(student|student\s*name|name|no\.?|column\s*\d+)$/i.test(student) || /^(coach|teacher|leadership\s*coach|total|count|column\s*\d+)/i.test(coach)) continue;
+      if (!map[coach]) map[coach] = [];
+      if (email && email.includes('@') && !emailMap[coach]) emailMap[coach] = email;
+      if (!map[coach].includes(student)) {
+        map[coach].push(student);
+        totalStudents++;
+      }
+    }
+
+    const coaches = Object.keys(map).sort((a, b) => a.localeCompare(b));
+    if (!coaches.length) {
+      pendingImport = null;
+      const layoutLabel = detectedSec === 'PRI'
+        ? 'Col A = Student, Col D = Coach, Col E = Email'
+        : 'Col A = Student, Col C = Coach, Col D = Email';
+      $('#impPreview').innerHTML = `<div style="background:#ffe4e6;color:#9f1239;padding:10px;border-radius:10px;margin-top:10px;font-weight:700;font-size:13px">No valid rows found in sheet "${esc(sheetName)}" (${layoutLabel}).</div>`;
+      $('#impConfirmBtn').disabled = true;
+      return;
+    }
+
+    pendingImport = { sheetName, map, emailMap, coaches, totalStudents };
+    $('#impConfirmBtn').disabled = false;
+    $('#impPreview').innerHTML = `
+      <div style="background:color-mix(in srgb,#16a34a 12%,var(--card));border:1.5px solid #16a34a;border-radius:12px;padding:10px;margin-top:12px">
+        <div style="font-weight:800;font-size:13px;color:#15803d">Sheet detected: "${esc(sheetName)}" · ${coaches.length} coaches · ${totalStudents} students</div>
+        <div class="sc" style="max-height:180px;overflow-y:auto;margin-top:8px">
+          <table>
+            <tr><th>ID</th><th>Coach / Teacher</th><th>Email</th><th>Students</th></tr>
+            ${coaches.map((c, i) => `<tr><td>${detectedSec}-${String(i + 1).padStart(2, '0')}</td><td>${esc(c)}</td><td class="mu">${esc(emailMap[c] || '—')}</td><td>${map[c].length}</td></tr>`).join('')}
+          </table>
+        </div>
+      </div>
+    `;
+  } catch (e) {
+    console.error(e);
+    toast('Excel parse failed: ' + (e.message || e));
+  }
+}
+
+async function confirmExcelImport() {
+  if (!pendingImport) return toast('Please upload and preview an Excel file first.');
+  const section = $('#impSec').value;
+  const { coaches, map, emailMap, totalStudents } = pendingImport;
+  try {
+    const batch = writeBatch(db);
+    coaches.forEach((coach, i) => {
+      const id = `${section}-${String(i + 1).padStart(2, '0')}`;
+      // Use email from Excel if present; otherwise preserve existing email
+      const existing = roster.find(r => r.id === id);
+      const email = (emailMap && emailMap[coach]) ? emailMap[coach] : (existing ? (existing.email || '') : '');
+      batch.set(pubDoc('roster', id), {
+        id,
+        section,
+        coach,
+        email,
+        students: map[coach]
+      });
+    });
+    await batch.commit();
+    pendingImport = null;
+    await loadRoster();
+    closeModal();
+    toast(`Imported ${coaches.length} ${section === 'PRI' ? 'Primary' : 'Secondary'} coaches (${totalStudents} students)!`);
+    draw();
+  } catch (e) {
+    console.error(e);
+    toast('Firestore import failed: ' + (e.message || e));
+  }
+}
+
+// ==================== EVENT HANDLERS ====================
+const act = {
+  tab(b) { go(b.dataset.v); },
+  sec(b) { sec = b.dataset.v; draw(); },
+  coach(b) {
+    if (lock && lock !== b.dataset.v) return toast('You can only open your own assigned name');
+    pick(b.dataset.v);
+  },
+  cell(b) {
+    const k = b.dataset.i, s = b.dataset.s;
+    const m = A.m[k] = A.m[k] || {};
+    const v = m[s];
+    m[s] = !v ? 'P' : v === 'P' ? 'A' : '';
+    if (!m[s]) delete m[s];
+    draw();
+  },
+  asave() { saveAtt(); },
+  aundo() { A = JSON.parse(A0); draw(); },
+  sess(b) { rn = +b.dataset.v; openRec(rs, rn); },
+  rsave() { saveRec(); },
+  rundo() { cur = JSON.parse(C0); draw(); },
+  async psave() {
+    SP.y[rs] = $('#py').value; SP.c[rs] = $('#pc').value;
+    try {
+      await setDoc(pubDoc('stu', rid()), SP);
+      toast('Class & level saved');
+      draw();
+    } catch (e) { toast('Save failed'); }
+  },
+  printRep() { window.print(); },
+  dlOneRep() {
+    if (!RD[rn]) return toast('No record saved for this session.');
+    const body = buildReportHtml(sel, sel.students[rs], SP.y[rs] || '', SP.c[rs] || '', rn, RD[rn]);
+    const html = `<!DOCTYPE html><html><head><meta charset="utf-8"><title>${esc(sel.students[rs])} - Session ${rn}</title><style>body{font-family:Arial,sans-serif;color:#111;margin:24px}.rep{border:1px solid #cbd5e1;padding:24px}table{border-collapse:collapse;width:100%;margin:10px 0}th,td{border:1px solid #cbd5e1;padding:6px 8px;text-align:left}th{background:#e7e9ff}h2,h3{color:#1e3a8a}</style></head><body contenteditable="true">${body}</body></html>`;
+    downloadFile(`${sel.students[rs]}_Session${rn}_Report.html`, html, 'text/html');
+    toast('Editable HTML report downloaded');
+  },
+  expAtt() { exportAllAttendance(); },
+  expRec() { exportAllRecords(); },
+  expAllRep() { exportAllReportsHtml(); },
+  emailSignIn() {
+    const em = ($('#loginEmail').value || '').trim().toLowerCase();
+    if (!em.endsWith(ALLOWED_DOMAIN)) {
+      renderSignInGate(`Please enter a valid school email ending in ${ALLOWED_DOMAIN}.`);
+      return;
+    }
+    completeSignIn(em);
+  },
+  async googleSignIn() {
+    try {
+      const provider = new GoogleAuthProvider();
+      provider.setCustomParameters({ hd: 'real.edu.my' });
+      const res = await signInWithPopup(auth, provider);
+      user = res.user;
+      if (user.email && user.email.toLowerCase().endsWith(ALLOWED_DOMAIN)) {
+        completeSignIn(user.email.toLowerCase());
+      } else {
+        renderSignInGate(`Google account "${user.email}" does not end in ${ALLOWED_DOMAIN}.`);
+      }
+    } catch (e) {
+      toast('Google Sign-In unavailable in preview; use school email box above.');
+    }
+  },
+  async signout() {
+    schoolEmail = ''; isOwner = false; lock = null; sel = null;
+    renderSignInGate();
+  },
+  openImport() {
+    pendingImport = null;
+    lastWb = null;
+    showModal(`
+      <h2>Import Excel Roster</h2>
+      <p class="mu">Upload your Excel file to import coaches, students, and teacher emails:<br>
+        • <b>Primary</b> (<code>RSSA_Student_Coach_Assignments.xlsx</code> / <code>PRIMARY_COACHES.xlsx</code>): Col A = Student, Col D = Coach, Col E = Email<br>
+        • <b>Secondary</b> (<code>SECONDARY- MYLEADER.xlsx</code>): Col A = Student, Col C = Coach, Col D = Email
+      </p>
+      <label>Section (auto-detected, or override manually)</label>
+      <select id="impSec"><option value="PRI">Primary (PRI)</option><option value="SEC">Secondary (SEC)</option></select>
+      <label>Excel File (.xlsx / .xls)</label>
+      <input type="file" id="impFile" accept=".xlsx,.xls">
+      <label id="impSheetLbl" style="display:none">Excel Sheet / Tab to Import</label>
+      <select id="impSheet" style="display:none"></select>
+      <div id="impPreview"></div>
+      <div class="row" style="margin-top:16px">
+        <button id="impConfirmBtn" class="btn ok" data-a="doImport" disabled>Confirm & Save to Cloud</button>
+        <button class="btn g" data-a="closeModal">Cancel</button>
+      </div>
+    `);
+  },
+  doImport() {
+    confirmExcelImport();
+  },
+  editEmail(b) {
+    const c = roster.find(x => x.id === b.dataset.v);
+    if (!c) return;
+    showModal(`
+      <h2>Assign Coach Email</h2>
+      <p class="mu">${esc(c.coach)}</p>
+      <label>School Email (@real.edu.my)</label>
+      <input id="assignEmailVal" type="email" value="${esc(c.email || '')}" placeholder="teacher@real.edu.my">
+      <div class="row" style="margin-top:16px">
+        <button class="btn ok" data-a="saveCoachEmail" data-v="${esc(c.id)}">Save Email</button>
+        <button class="btn g" data-a="closeModal">Cancel</button>
+      </div>
+    `);
+  },
+  async saveCoachEmail(b) {
+    const id = b.dataset.v;
+    const em = ($('#assignEmailVal').value || '').trim().toLowerCase();
+    if (em && !em.endsWith(ALLOWED_DOMAIN)) return toast(`Email must end in ${ALLOWED_DOMAIN}`);
+    const c = roster.find(x => x.id === id);
+    if (!c) return;
+    c.email = em;
+    await setDoc(pubDoc('roster', id), c);
+    closeModal();
+    toast('Coach email updated');
+    draw();
+  },
+  closeModal() { closeModal(); },
+  closebg(b) { /* handled via target check */ }
+};
+
+document.addEventListener('click', e => {
+  if (e.target.classList.contains('modal-bg')) { closeModal(); return; }
+  const b = e.target.closest('[data-a]');
+  if (b && act[b.dataset.a]) act[b.dataset.a](b);
+});
+
+document.addEventListener('change', e => {
+  const t = e.target, a = t.dataset.a;
+  if (t.id === 'impFile') { parseExcelForPreview(t.files[0]); return; }
+  if (t.id === 'impSheet') { parseExcelForPreview(null, t.value); return; }
+  if (t.id === 'impSec' && lastWb) { parseExcelForPreview(null, $('#impSheet')?.value || null); return; }
+  if (a === 'stu') { openRec(t.value === '' ? null : +t.value, 1); return; }
+  if (a === 'adate') {
+    A.d[t.dataset.s] = t.value;
+    if (!t.value) delete A.d[t.dataset.s];
+    draw(); return;
+  }
+  if (t.dataset.k && t.type === 'checkbox') {
+    cur[t.dataset.k] = t.checked ? 'Yes' : '';
+    draw();
+  }
+});
+
+document.addEventListener('input', e => {
+  const t = e.target;
+  if (t.id === 'q') {
+    q = t.value;
+    const p = t.selectionStart;
+    draw();
+    const n = $('#q');
+    if (n) { n.focus(); n.setSelectionRange(p, p); }
+    return;
+  }
+  if (t.dataset.k && t.type !== 'checkbox') {
+    cur[t.dataset.k] = t.value;
+    const d = JSON.stringify(cur) !== C0;
+    document.querySelectorAll('[data-a=rsave],[data-a=rundo]').forEach(x => x.disabled = !d);
+  }
+});
+
+window.onload = boot;
+</script>
+</body>
+</html>
